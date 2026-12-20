@@ -1,25 +1,25 @@
 {
   "name": "Catatan Kurir & Closingan",
   "short_name": "Catatan Kurir",
-  "description": "Aplikasi pencatatan order dinamis, kalkulator nota, penanda Cash/TF, dan closingan admin 8% offline.",
+  "description": "Aplikasi pencatatan order dinamis, kalkulator nota, penanda Cash/TF, dan closingan admin 8% offline-first.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f6f5",
-  "theme_color": "#0f766e",
+  "background_color": "#F5F3FF",
+  "theme_color": "#5B21B6",
   "lang": "id",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%235B21B6'/%3E%3Cpath d='M50 116h92l-11-34H69l-8 19H42' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='132' r='15' fill='%23ffffff'/%3E%3Ccircle cx='126' cy='132' r='15' fill='%23ffffff'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%235B21B6'/%3E%3Cpath d='M50 116h92l-11-34H69l-8 19H42' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='132' r='15' fill='%23ffffff'/%3E%3Ccircle cx='126' cy='132' r='15' fill='%23ffffff'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

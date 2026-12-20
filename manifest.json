@@ -1,24 +1,17 @@
 {
-  "name": "Catatan Kurir & Closingan",
-  "short_name": "Catatan Kurir",
-  "description": "Aplikasi pencatatan order dinamis, kalkulator nota, penanda Cash/TF, dan closingan admin 8% offline-first.",
+  "name": "ngurirGosena — Catatan Kurir",
+  "short_name": "ngurirGosena",
+  "description": "Offline-first PWA catatan kurir, harga dinamis, Cash/TF, pengeluaran harian, tutup buku, dan closingan admin 8%.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F5F3FF",
   "theme_color": "#5B21B6",
-  "lang": "id",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%235B21B6'/%3E%3Cpath d='M50 116h92l-11-34H69l-8 19H42' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='132' r='15' fill='%23ffffff'/%3E%3Ccircle cx='126' cy='132' r='15' fill='%23ffffff'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%235B21B6'/%3E%3Ccircle cx='96' cy='76' r='28' fill='none' stroke='%23FFFFFF' stroke-width='10'/%3E%3Cpath d='M52 138h88M68 122h56' stroke='%23FCD34D' stroke-width='10' stroke-linecap='round'/%3E%3Ctext x='96' y='86' font-size='28' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='bold'%3EnG%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%235B21B6'/%3E%3Cpath d='M50 116h92l-11-34H69l-8 19H42' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='66' cy='132' r='15' fill='%23ffffff'/%3E%3Ccircle cx='126' cy='132' r='15' fill='%23ffffff'/%3E%3C/svg%3E",
-      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

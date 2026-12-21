@@ -1,4 +1,4 @@
-const CACHE_NAME = 'catatan-kurir-v8-4-kalkulator';
+const CACHE_NAME = 'catatan-kurir-v8-5-ongkir-fee';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));

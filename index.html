@@ -626,12 +626,32 @@
       color: #FFFFFF;
       border-radius: var(--radius);
       padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    html[data-theme="dark"] .summary-card { background: #26184F; border: 1px solid var(--border-strong); }
+    .sum-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       text-align: center;
     }
-    html[data-theme="dark"] .summary-card { background: #26184F; border: 1px solid var(--border-strong); }
+    .sum-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sum-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      color: #FFFFFF;
+    }
     .sum-lbl { font-size: 11px; opacity: 0.84; }
     .sum-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
 
@@ -984,7 +1004,7 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-title">ngurirGosena</span>
-        <span class="brand-ver">v8.4</span>
+        <span class="brand-ver">v8.5</span>
       </div>
       <div class="hdr-actions">
         <button type="button" id="btnCalc" class="icon-btn" data-action="open-calc" title="Kalkulator" aria-label="Kalkulator">
@@ -1005,7 +1025,7 @@
           </svg>
         </button>
         <button type="button" id="btnTheme" class="icon-btn" data-action="toggle-theme" title="Tema" aria-label="Tema">
-          <svg id="icoThemeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="">
+          <svg id="icoThemeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
           <svg id="icoThemeSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1022,11 +1042,11 @@
     <!-- ==================== TAB 1: ORDER ==================== -->
     <section id="tabOrder" class="tab-panel hidden">
       <div class="slot-top-row">
-        <div id="slotStrip" class="slot-strip"><button type="button" class="slot-pill active" data-action="sel-slot" data-id="slot_mxvxwj2c_5ddq7"><span>#1</span></button><button type="button" class="slot-plus" data-action="add-slot" aria-label="Tambah slot">+</button></div>
+        <div id="slotStrip" class="slot-strip"><button type="button" class="slot-pill" data-action="sel-slot" data-id="slot_mxwkjil6_we595"><span>#1</span><span>✓</span></button><button type="button" class="slot-pill active" data-action="sel-slot" data-id="s_mxwowx5oiaqg"><span>#2</span></button><button type="button" class="slot-plus" data-action="add-slot" aria-label="Tambah slot">+</button></div>
       </div>
 
-      <div id="multiBar" class="multi-bar hidden">
-        <span id="multiTotalTxt" class="tabular" style="font-weight:700;">Total Gabungan: Rp 0</span>
+      <div id="multiBar" class="multi-bar">
+        <span id="multiTotalTxt" class="tabular" style="font-weight:700;">Total Gabungan: Rp 802.000</span>
         <button type="button" class="btn btn-sm btn-primary" data-action="send-all">Kirim Semua</button>
       </div>
 
@@ -1056,13 +1076,13 @@
             <button type="button" id="btnModeGrup" class="active" data-action="set-mode" data-mode="visual">Grup</button>
             <button type="button" id="btnModeTeks" data-action="set-mode" data-mode="text">Teks</button>
           </div>
-          <span id="boughtCounter" class="muted tabular hidden" style="font-weight:700; flex-shrink:0;">✓ 0/0</span>
+          <span id="boughtCounter" class="muted tabular" style="font-weight:700; flex-shrink:0;">✓ 10/10</span>
         </div>
 
         <div id="sentBadgeLine" class="sent-line hidden"></div>
 
         <!-- Grup Mode -->
-        <div id="panelGrup" class="groups-wrap"><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="0"><span>+ Grup</span></button></div>
+        <div id="panelGrup" class="groups-wrap"><div class="group-card" data-gid="grp_mxwhntnk_ft4nl"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnk_ft4nl" placeholder="Rp 0" value="34.5k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnk_ft4nl" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnk_ft4nl" data-di-id="it_mxwhntnk_mx4hl" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnk_ft4nl" data-iid="it_mxwhntnk_mx4hl" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnk_ft4nl" data-iid="it_mxwhntnk_mx4hl" placeholder="Nama barang" value="Pisang 3 sisir"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnk_ft4nl" data-iid="it_mxwhntnk_mx4hl">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnk_ft4nl" data-iid="it_mxwhntnk_mx4hl" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnk_ft4nl" data-iid="it_mxwhntnk_mx4hl" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnk_ft4nl">+ Item</button><span class="group-sub tabular">Subtotal Rp 34.500</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="1"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnk_ek241"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnk_ek241" placeholder="Rp 0" value="34k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnk_ek241" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnk_ek241" data-di-id="it_mxwhntnk_e29iy" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnk_ek241" data-iid="it_mxwhntnk_e29iy" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnk_ek241" data-iid="it_mxwhntnk_e29iy" placeholder="Nama barang" value="Wortel 1.5kg"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnk_ek241" data-iid="it_mxwhntnk_e29iy">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnk_ek241" data-iid="it_mxwhntnk_e29iy" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnk_ek241" data-iid="it_mxwhntnk_e29iy" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnk_ek241">+ Item</button><span class="group-sub tabular">Subtotal Rp 34.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="2"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnk_x3l4z"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnk_x3l4z" placeholder="Rp 0" value="18k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnk_x3l4z" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnk_x3l4z" data-di-id="it_mxwhntnk_dp7ep" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnk_x3l4z" data-iid="it_mxwhntnk_dp7ep" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnk_x3l4z" data-iid="it_mxwhntnk_dp7ep" placeholder="Nama barang" value="Kentang 1kg"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnk_x3l4z" data-iid="it_mxwhntnk_dp7ep">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnk_x3l4z" data-iid="it_mxwhntnk_dp7ep" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnk_x3l4z" data-iid="it_mxwhntnk_dp7ep" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnk_x3l4z">+ Item</button><span class="group-sub tabular">Subtotal Rp 18.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="3"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnl_h7rt4"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnl_h7rt4" placeholder="Rp 0" value="9.5k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnl_h7rt4" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnl_h7rt4" data-di-id="it_mxwhntnl_h49rm" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnl_h7rt4" data-iid="it_mxwhntnl_h49rm" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnl_h7rt4" data-iid="it_mxwhntnl_h49rm" placeholder="Nama barang" value="Masako 2renteng"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnl_h7rt4" data-iid="it_mxwhntnl_h49rm">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnl_h7rt4" data-iid="it_mxwhntnl_h49rm" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnl_h7rt4" data-iid="it_mxwhntnl_h49rm" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnl_h7rt4">+ Item</button><span class="group-sub tabular">Subtotal Rp 9.500</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="4"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnl_v4dpz"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnl_v4dpz" placeholder="Rp 0" value="23k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnl_v4dpz" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnl_v4dpz" data-di-id="it_mxwhntnl_o8w6i" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnl_v4dpz" data-iid="it_mxwhntnl_o8w6i" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnl_v4dpz" data-iid="it_mxwhntnl_o8w6i" placeholder="Nama barang" value="Galon aqua ori"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnl_v4dpz" data-iid="it_mxwhntnl_o8w6i">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnl_v4dpz" data-iid="it_mxwhntnl_o8w6i" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnl_v4dpz" data-iid="it_mxwhntnl_o8w6i" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnl_v4dpz">+ Item</button><span class="group-sub tabular">Subtotal Rp 23.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="5"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnl_szyn8"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnl_szyn8" placeholder="Rp 0" value="34k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnl_szyn8" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnl_szyn8" data-di-id="it_mxwhntnl_3ab1a" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnl_szyn8" data-iid="it_mxwhntnl_3ab1a" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnl_szyn8" data-iid="it_mxwhntnl_3ab1a" placeholder="Nama barang" value="Beras 2kg"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnl_szyn8" data-iid="it_mxwhntnl_3ab1a">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnl_szyn8" data-iid="it_mxwhntnl_3ab1a" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnl_szyn8" data-iid="it_mxwhntnl_3ab1a" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnl_szyn8">+ Item</button><span class="group-sub tabular">Subtotal Rp 34.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="6"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnl_s1ov6"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnl_s1ov6" placeholder="Rp 0" value="58k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnl_s1ov6" placeholder="0" value="1k"></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnl_s1ov6" data-di-id="it_mxwhntnl_fmll6" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnl_s1ov6" data-iid="it_mxwhntnl_fmll6" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnl_s1ov6" data-iid="it_mxwhntnl_fmll6" placeholder="Nama barang" value="Filet Dada 1.5kg"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnl_s1ov6" data-iid="it_mxwhntnl_fmll6">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnl_s1ov6" data-iid="it_mxwhntnl_fmll6" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnl_s1ov6" data-iid="it_mxwhntnl_fmll6" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnl_s1ov6">+ Item</button><span class="group-sub tabular">Subtotal Rp 58.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="7"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwhntnl_g8e2d"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwhntnl_g8e2d" placeholder="Rp 0" value="40k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwhntnl_g8e2d" placeholder="0" value="1k"></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwhntnl_g8e2d" data-di-id="it_mxwhntnl_ch9ew" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwhntnl_g8e2d" data-iid="it_mxwhntnl_ch9ew" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwhntnl_g8e2d" data-iid="it_mxwhntnl_ch9ew" placeholder="Nama barang" value="Bagian bawah upin ipin 1kg"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwhntnl_g8e2d" data-iid="it_mxwhntnl_ch9ew">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwhntnl_g8e2d" data-iid="it_mxwhntnl_ch9ew" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwhntnl_g8e2d" data-iid="it_mxwhntnl_ch9ew" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwhntnl_g8e2d">+ Item</button><span class="group-sub tabular">Subtotal Rp 40.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="8"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwiw7br_9qtsd"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwiw7br_9qtsd" placeholder="Rp 0" value="10k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwiw7br_9qtsd" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwiw7br_9qtsd" data-di-id="it_mxwhntnl_043is" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwiw7br_9qtsd" data-iid="it_mxwhntnl_043is" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwiw7br_9qtsd" data-iid="it_mxwhntnl_043is" placeholder="Nama barang" value="Lombok ijo"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwiw7br_9qtsd" data-iid="it_mxwhntnl_043is">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwiw7br_9qtsd" data-iid="it_mxwhntnl_043is" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwiw7br_9qtsd" data-iid="it_mxwhntnl_043is" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwiw7br_9qtsd">+ Item</button><span class="group-sub tabular">Subtotal Rp 10.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="9"><span>+ Grup</span></button><div class="group-card" data-gid="grp_mxwix4d6_dtpeu"><div class="group-head"><div class="price-wrap"><span class="tiny-lbl">Harga grup</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-price" data-gid="grp_mxwix4d6_dtpeu" placeholder="Rp 0" value="39k"></div><div class="fee-wrap"><span class="tiny-lbl">Fee dlm harga</span><input type="text" inputmode="decimal" class="input tabular" data-f="g-fee" data-gid="grp_mxwix4d6_dtpeu" placeholder="0" value=""></div></div><div class="item-list"><div class="item-row bought"><div class="drag-handle item-drag" data-di-gid="grp_mxwix4d6_dtpeu" data-di-id="it_mxwhntnl_58zqb" aria-label="Geser">⋮⋮</div><button type="button" class="chk-btn on" data-action="tog-buy" data-gid="grp_mxwix4d6_dtpeu" data-iid="it_mxwhntnl_58zqb" aria-label="Dibeli">✓</button><input type="text" class="item-inp" data-f="i-name" data-gid="grp_mxwix4d6_dtpeu" data-iid="it_mxwhntnl_58zqb" placeholder="Nama barang" value="setrika titin"><button type="button" class="habis-btn" data-action="tog-habis" data-gid="grp_mxwix4d6_dtpeu" data-iid="it_mxwhntnl_58zqb">Habis</button><button type="button" class="mini-x" data-action="open-move" data-gid="grp_mxwix4d6_dtpeu" data-iid="it_mxwhntnl_58zqb" aria-label="Pindah">⇄</button><button type="button" class="mini-x" data-action="del-item" data-gid="grp_mxwix4d6_dtpeu" data-iid="it_mxwhntnl_58zqb" aria-label="Hapus">×</button></div></div><div class="group-foot"><button type="button" class="add-item-btn" data-action="add-item" data-gid="grp_mxwix4d6_dtpeu">+ Item</button><span class="group-sub tabular">Subtotal Rp 39.000</span></div></div><button type="button" class="add-grup-divider" data-action="ins-group" data-idx="10"><span>+ Grup</span></button></div>
 
         <!-- Teks Mode -->
         <div id="panelTeks" class="hidden" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
@@ -1081,7 +1101,7 @@ ongkir 10k"></textarea>
           </div>
           <div class="total-line">
             <span>Total</span>
-            <span id="slotTotal" class="tabular">Rp 0</span>
+            <span id="slotTotal" class="tabular">Rp 315.000</span>
           </div>
 
           <div id="cashChangeRow" class="cash-row">
@@ -1109,23 +1129,31 @@ ongkir 10k"></textarea>
       </div>
 
       <div class="summary-card tabular">
-        <div><div class="sum-lbl">Total</div><div id="clsGross" class="sum-val">Rp 0</div></div>
-        <div><div class="sum-lbl">Admin 8%</div><div id="clsAdmin" class="sum-val">Rp 0</div></div>
-        <div><div class="sum-lbl">Bersih -8%</div><div id="clsNet" class="sum-val">Rp 0</div></div>
+        <div class="sum-grid">
+          <div><div class="sum-lbl">Total</div><div id="clsGross" class="sum-val">Rp 37.000</div></div>
+          <div><div class="sum-lbl">Admin 8%</div><div id="clsAdmin" class="sum-val">Rp 2.960</div></div>
+          <div><div class="sum-lbl">Bersih -8%</div><div id="clsNet" class="sum-val">Rp 34.040</div></div>
+        </div>
+        <div class="sum-pills">
+          <div id="clsOngkirPill" class="sum-pill">Ongkir: Rp 33.000</div>
+          <div id="clsFeePill" class="sum-pill">Fee: Rp 4.000</div>
+        </div>
       </div>
 
       <div class="grid-2 tabular">
         <div class="split-card split-tf" data-action="open-tf-check" role="button" tabindex="0">
           <div class="row-between"><strong style="font-size:12px;">Total TF</strong><span style="font-size:11px; opacity:0.85;">Cek ›</span></div>
           <div id="tfTotal" class="split-big">Rp 0</div>
-          <div id="tfSplit" class="split-mini">Talangan 0 · Ongkir/Fee 0</div>
+          <div id="tfTalTxt" class="split-mini">Talangan 0</div>
+          <div id="tfSplit" class="split-mini">Ongkir 0 · Fee 0</div>
           <div id="tfStatus" class="split-mini">Lunas 0 · Belum 0</div>
         </div>
         <div class="split-card split-cash">
           <strong style="font-size:12px;">Kas Tunai</strong>
-          <div id="cashTotal" class="split-big">Rp 0</div>
-          <div id="cashSplit" class="split-mini">Talangan 0 · Ongkir/Fee 0</div>
-          <div id="cashAfter" class="split-mini">Bersih -8%: 0</div>
+          <div id="cashTotal" class="split-big">Rp 806.000</div>
+          <div id="cashTalTxt" class="split-mini">Talangan 769.000</div>
+          <div id="cashSplit" class="split-mini">Ongkir 33.000 · Fee 4.000</div>
+          <div id="cashAfter" class="split-mini">Bersih -8%: 803.040</div>
         </div>
       </div>
 
@@ -1136,7 +1164,8 @@ ongkir 10k"></textarea>
             <input id="inpManAmt" type="text" inputmode="decimal" class="input inp-amt tabular" placeholder="Nominal">
           </div>
           <div class="row-between">
-            <div class="row">
+            <div class="row" style="flex-wrap:wrap;">
+              <button type="button" id="btnManType" class="pill pill-purple" data-action="toggle-man-type">Ongkir</button>
               <button type="button" id="btnManPay" class="pill pill-cash" data-action="toggle-man-pay">Cash</button>
               <button type="button" id="btnManPaid" class="pill pill-cash" data-action="toggle-man-paid">Lunas</button>
             </div>
@@ -1147,12 +1176,14 @@ ongkir 10k"></textarea>
 
       <div id="clsFilters" class="filter-strip">
         <button type="button" class="filter-chip active" data-action="set-filter" data-filter="all">Semua</button>
+        <button type="button" class="filter-chip" data-action="set-filter" data-filter="ongkir">Ongkir</button>
+        <button type="button" class="filter-chip" data-action="set-filter" data-filter="fee">Fee</button>
         <button type="button" class="filter-chip" data-action="set-filter" data-filter="cash">Cash</button>
         <button type="button" class="filter-chip" data-action="set-filter" data-filter="tf">TF</button>
         <button type="button" class="filter-chip" data-action="set-filter" data-filter="unpaid">Belum</button>
       </div>
 
-      <div id="clsList" style="display:flex; flex-direction:column; gap:6px;"><div class="empty">Kosong</div></div>
+      <div id="clsList" style="display:flex; flex-direction:column; gap:6px;"><div class="cls-row"><div class="cls-meta"><div class="cls-title">Bu Komang</div><div class="cls-pills"><button type="button" class="pill pill-purple" data-action="cls-type" data-id="cls_mxwkhcyd_0j3mf">Ongkir</button><button type="button" class="pill pill-cash" data-action="cls-pay" data-id="cls_mxwkhcyd_0j3mf">Cash</button><button type="button" class="pill pill-cash" data-action="cls-paid" data-id="cls_mxwkhcyd_0j3mf">Lunas</button></div></div><div class="cls-right"><span class="cls-amt tabular">Rp 15.000</span><button type="button" class="btn btn-sm" data-action="open-nota" data-oid="rcp_mxwkhcyc_au49y" data-cid="cls_mxwkhcyd_0j3mf">Nota</button><button type="button" class="mini-x" data-action="cls-del" data-id="cls_mxwkhcyd_0j3mf" aria-label="Hapus">×</button></div></div><div class="cls-row"><div class="cls-meta"><div class="cls-title">Bu Komang</div><div class="cls-pills"><button type="button" class="pill pill-amber" data-action="cls-type" data-id="cls_mxwkhcyd_a8gm1">Fee</button><button type="button" class="pill pill-cash" data-action="cls-pay" data-id="cls_mxwkhcyd_a8gm1">Cash</button><button type="button" class="pill pill-cash" data-action="cls-paid" data-id="cls_mxwkhcyd_a8gm1">Lunas</button></div></div><div class="cls-right"><span class="cls-amt tabular">Rp 1.000</span><button type="button" class="btn btn-sm" data-action="open-nota" data-oid="rcp_mxwkhcyc_au49y" data-cid="cls_mxwkhcyd_a8gm1">Nota</button><button type="button" class="mini-x" data-action="cls-del" data-id="cls_mxwkhcyd_a8gm1" aria-label="Hapus">×</button></div></div><div class="cls-row"><div class="cls-meta"><div class="cls-title">Bu Komang</div><div class="cls-pills"><button type="button" class="pill pill-amber" data-action="cls-type" data-id="cls_mxwkhcyd_tnwg1">Fee</button><button type="button" class="pill pill-cash" data-action="cls-pay" data-id="cls_mxwkhcyd_tnwg1">Cash</button><button type="button" class="pill pill-cash" data-action="cls-paid" data-id="cls_mxwkhcyd_tnwg1">Lunas</button></div></div><div class="cls-right"><span class="cls-amt tabular">Rp 1.000</span><button type="button" class="btn btn-sm" data-action="open-nota" data-oid="rcp_mxwkhcyc_au49y" data-cid="cls_mxwkhcyd_tnwg1">Nota</button><button type="button" class="mini-x" data-action="cls-del" data-id="cls_mxwkhcyd_tnwg1" aria-label="Hapus">×</button></div></div><div class="cls-row"><div class="cls-meta"><div class="cls-title">Ahmad</div><div class="cls-pills"><button type="button" class="pill pill-purple" data-action="cls-type" data-id="cls_mxwnuc5n_cxd9d">Ongkir</button><button type="button" class="pill pill-cash" data-action="cls-pay" data-id="cls_mxwnuc5n_cxd9d">Cash</button><button type="button" class="pill pill-cash" data-action="cls-paid" data-id="cls_mxwnuc5n_cxd9d">Lunas</button></div></div><div class="cls-right"><span class="cls-amt tabular">Rp 18.000</span><button type="button" class="btn btn-sm" data-action="open-nota" data-oid="rcp_mxwnuc5h_7o4jl" data-cid="cls_mxwnuc5n_cxd9d">Nota</button><button type="button" class="mini-x" data-action="cls-del" data-id="cls_mxwnuc5n_cxd9d" aria-label="Hapus">×</button></div></div><div class="cls-row"><div class="cls-meta"><div class="cls-title">Ahmad</div><div class="cls-pills"><button type="button" class="pill pill-amber" data-action="cls-type" data-id="cls_mxwnuc5o_hemqc">Fee</button><button type="button" class="pill pill-cash" data-action="cls-pay" data-id="cls_mxwnuc5o_hemqc">Cash</button><button type="button" class="pill pill-cash" data-action="cls-paid" data-id="cls_mxwnuc5o_hemqc">Lunas</button></div></div><div class="cls-right"><span class="cls-amt tabular">Rp 2.000</span><button type="button" class="btn btn-sm" data-action="open-nota" data-oid="rcp_mxwnuc5h_7o4jl" data-cid="cls_mxwnuc5o_hemqc">Nota</button><button type="button" class="mini-x" data-action="cls-del" data-id="cls_mxwnuc5o_hemqc" aria-label="Hapus">×</button></div></div></div>
 
       <div class="grid-3">
         <button type="button" class="btn btn-sm" data-action="copy-cls-short">Salin Ringkas</button>
@@ -1173,17 +1204,17 @@ ongkir 10k"></textarea>
     <section id="tabData" class="tab-panel">
       <div class="card">
         <div class="row-between">
-          <strong>ngurirGosena v8.4</strong>
+          <strong>ngurirGosena v8.5</strong>
           <span id="netStatus" class="pill pill-cash">Online</span>
         </div>
         <div class="row-between" style="margin-top:4px;">
-          <span class="muted">Cache: catatan-kurir-v8-4-kalkulator</span>
-          <span id="backupLbl" class="muted">Belum backup</span>
+          <span class="muted">Cache: catatan-kurir-v8-5-ongkir-fee</span>
+          <span id="backupLbl" class="muted">Backup hari ini</span>
         </div>
-        <div class="meter-track"><div id="memFill" class="meter-fill" style="width: 0.7%;"></div></div>
+        <div class="meter-track"><div id="memFill" class="meter-fill" style="width: 1%;"></div></div>
         <div class="row-between" style="margin-top:5px;">
           <span class="muted">localStorage</span>
-          <span id="memTxt" class="muted tabular">~37.4 KB / ~5.0 MB</span>
+          <span id="memTxt" class="muted tabular">~48.9 KB / ~5.0 MB</span>
         </div>
       </div>
 
@@ -1255,7 +1286,7 @@ ongkir 10k"></textarea>
       <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="data">
         <span class="nav-ico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-          <span id="dataNavDot" class="nav-dot"></span>
+          <span id="dataNavDot" class="nav-dot hidden"></span>
         </span>
         <span>Data</span>
       </button>
@@ -1263,7 +1294,7 @@ ongkir 10k"></textarea>
   </nav>
 
   <!-- Toasts, Undo & Drag Ghost -->
-  <div id="toast-wrap" class=""><div id="toast-box" class="toast-box">Tidak didukung</div></div>
+  <div id="toast-wrap"><div id="toast-box" class="toast-box"></div></div>
   <div id="undo-wrap">
     <div class="undo-box">
       <div class="undo-inner">
@@ -1451,10 +1482,10 @@ ongkir 10k"></textarea>
     (function () {
       'use strict';
 
-      var APP_VERSION = '8.4';
+      var APP_VERSION = '8.5';
       var PRIMARY_KEY = 'ngurirGosena_v1';
       var FALLBACK_KEYS = ['ngurirGosenaState', 'catatan_kurir_v1', 'catatanKurirData', 'catatan_kurir_state', 'catatan_kurir_state_v1'];
-      var CACHE_NAME = 'catatan-kurir-v8-4-kalkulator';
+      var CACHE_NAME = 'catatan-kurir-v8-5-ongkir-fee';
 
       var MANIFEST_JSON = JSON.stringify({
         name: 'ngurirGosena',
@@ -1474,7 +1505,7 @@ ongkir 10k"></textarea>
       }, null, 2);
 
       var SW_JS = [
-        "const CACHE_NAME = 'catatan-kurir-v8-4-kalkulator';",
+        "const CACHE_NAME = 'catatan-kurir-v8-5-ongkir-fee';",
         "const ASSETS = ['./', './index.html', './manifest.json'];",
         "self.addEventListener('install', (e) => {",
         "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));",
@@ -1526,6 +1557,7 @@ ongkir 10k"></textarea>
       var state = null;
       var activeTab = 'order';
       var closingFilter = 'all';
+      var manualType = 'ongkir';
       var manualPay = 'cash';
       var manualPaid = true;
       var presetPay = 'cash';
@@ -2095,12 +2127,22 @@ ongkir 10k"></textarea>
         });
 
         var archives = Array.isArray(raw.dailyArchives) ? raw.dailyArchives.map(function (a) {
+          var snap = Array.isArray(a.rowsSnapshot) ? a.rowsSnapshot : [];
+          var derivedOng = 0, derivedFee = 0;
+          snap.forEach(function (r) {
+            var amt = parseRp(r && r.amount);
+            if (r && r.type === 'fee') derivedFee += amt;
+            else derivedOng += amt;
+          });
           return {
             id: a.id || uid('a'), date: String(a.date || todayIso()),
             rowCount: Number(a.rowCount) || 0, uniqueOrderCount: Number(a.uniqueOrderCount) || 0,
-            totalGross: parseRp(a.totalGross), admin8: parseRp(a.admin8),
+            totalGross: parseRp(a.totalGross),
+            totalOngkir: a.totalOngkir != null ? parseRp(a.totalOngkir) : derivedOng,
+            totalFee: a.totalFee != null ? parseRp(a.totalFee) : derivedFee,
+            admin8: parseRp(a.admin8),
             netTotal: Math.round(Number(a.netTotal) || 0),
-            rowsSnapshot: Array.isArray(a.rowsSnapshot) ? a.rowsSnapshot : []
+            rowsSnapshot: snap
           };
         }) : [];
 
@@ -2195,20 +2237,27 @@ ongkir 10k"></textarea>
       }
 
       function closingCalc() {
-        var gross = 0, uniq = {}, tfFee = 0, cashFeeLunas = 0, tfMap = {}, cashMap = {};
+        var gross = 0, totalOngkir = 0, totalFee = 0, uniq = {};
+        var tfOngkir = 0, tfFee = 0, cashOngkirLunas = 0, cashFeeLunas = 0, tfMap = {}, cashMap = {};
         state.closingItems.forEach(function (c) {
           var amt = parseRp(c.amount), oid = c.sourceOrderId || c.id;
-          uniq[oid] = true; gross += amt;
+          var isFee = c.type === 'fee';
+          uniq[oid] = true;
+          gross += amt;
+          if (isFee) totalFee += amt; else totalOngkir += amt;
+
           var ord = findOrder(oid);
           var tal = (ord && !ord.isManual) ? parseRp(ord.goodsTotal) : 0;
           if (c.paymentMethod === 'tf') {
-            tfFee += amt;
-            if (!tfMap[oid]) tfMap[oid] = { id: oid, label: (ord && ord.name) || c.note || c.type, fee: 0, tal: tal, paid: c.paid !== false, verified: Boolean(c.verifiedTf) };
+            if (isFee) tfFee += amt; else tfOngkir += amt;
+            if (!tfMap[oid]) tfMap[oid] = { id: oid, label: (ord && ord.name) || c.note || (isFee ? 'Fee' : 'Ongkir'), fee: 0, tal: tal, paid: c.paid !== false, verified: Boolean(c.verifiedTf) };
             tfMap[oid].fee += amt;
             if (!c.paid) tfMap[oid].paid = false;
             if (c.verifiedTf) tfMap[oid].verified = true;
           } else {
-            if (c.paid) cashFeeLunas += amt;
+            if (c.paid) {
+              if (isFee) cashFeeLunas += amt; else cashOngkirLunas += amt;
+            }
             if (!cashMap[oid]) cashMap[oid] = { tal: tal, paid: c.paid !== false };
             if (!c.paid) cashMap[oid].paid = false;
           }
@@ -2221,11 +2270,15 @@ ongkir 10k"></textarea>
         });
         var cashTalLunas = 0;
         Object.keys(cashMap).forEach(function (k) { if (cashMap[k].paid) cashTalLunas += cashMap[k].tal; });
-        var admin = Math.round(gross * 0.08), cashTotal = cashTalLunas + cashFeeLunas;
+        var admin = Math.round(gross * 0.08);
+        var tfOngFee = tfOngkir + tfFee;
+        var cashOngFee = cashOngkirLunas + cashFeeLunas;
+        var cashTotal = cashTalLunas + cashOngFee;
         return {
-          gross: gross, admin: admin, net: gross - admin, uniqCount: Object.keys(uniq).length,
-          tfOrders: tfOrders, tfFee: tfFee, tfTal: tfTal, tfTotal: tfFee + tfTal, tfLunas: tfLunas, tfBelum: tfBelum,
-          cashFee: cashFeeLunas, cashTal: cashTalLunas, cashTotal: cashTotal, cashAfter: cashTotal - admin
+          gross: gross, totalOngkir: totalOngkir, totalFee: totalFee,
+          admin: admin, net: gross - admin, uniqCount: Object.keys(uniq).length,
+          tfOrders: tfOrders, tfOngkir: tfOngkir, tfFee: tfFee, tfOngFee: tfOngFee, tfTal: tfTal, tfTotal: tfOngFee + tfTal, tfLunas: tfLunas, tfBelum: tfBelum,
+          cashOngkir: cashOngkirLunas, cashFee: cashFeeLunas, cashOngFee: cashOngFee, cashTal: cashTalLunas, cashTotal: cashTotal, cashAfter: cashTotal - admin
         };
       }
 
@@ -2358,16 +2411,21 @@ ongkir 10k"></textarea>
         var m = closingCalc();
         var lines = ['Closing ' + fmtDate(state.closingDate)];
         state.closingItems.forEach(function (c, i) {
-          lines.push((i + 1) + '. ' + (c.note ? c.note + ' - ' : '') + c.type + ' ' + fmtK(c.amount));
+          var jenis = c.type === 'fee' ? 'Fee' : 'Ongkir';
+          lines.push((i + 1) + '. ' + (c.note ? c.note + ' - ' : '') + jenis + ' ' + fmtK(c.amount));
         });
-        lines.push('', 'Total: ' + fmtDots(m.gross) + ' - 8%: ' + fmtDots(m.admin) + ' = ' + fmtDots(m.net));
+        lines.push('', 'Ongkir: ' + fmtRp(m.totalOngkir) + ' | Fee: ' + fmtRp(m.totalFee));
+        lines.push('Total: ' + fmtDots(m.gross) + ' - 8%: ' + fmtDots(m.admin) + ' = ' + fmtDots(m.net));
         if (full) {
-          lines.push('', 'Total TF: ' + fmtRp(m.tfTotal) + ' (Talangan ' + fmtRp(m.tfTal) + ', Ongkir/Fee ' + fmtRp(m.tfFee) + ')');
-          lines.push('Kas Tunai: ' + fmtRp(m.cashTotal) + ' (Bersih -8%: ' + fmtRp(m.cashAfter) + ')');
+          lines.push('', 'Total TF: ' + fmtRp(m.tfTotal) + ' (Talangan ' + fmtRp(m.tfTal) + ', Ongkir ' + fmtRp(m.tfOngkir) + ', Fee ' + fmtRp(m.tfFee) + ')');
+          lines.push('Kas Tunai: ' + fmtRp(m.cashTotal) + ' (Talangan ' + fmtRp(m.cashTal) + ', Ongkir ' + fmtRp(m.cashOngkir) + ', Fee ' + fmtRp(m.cashFee) + ', Bersih -8%: ' + fmtRp(m.cashAfter) + ')');
           var belum = state.closingItems.filter(function (c) { return !c.paid; });
           if (belum.length) {
             lines.push('', 'Belum lunas:');
-            belum.forEach(function (c) { lines.push('- ' + (c.note || c.type) + ' ' + fmtRp(c.amount)); });
+            belum.forEach(function (c) {
+              var jenisB = c.type === 'fee' ? 'Fee' : 'Ongkir';
+              lines.push('- ' + (c.note || jenisB) + ' (' + jenisB + ') ' + fmtRp(c.amount));
+            });
           }
         }
         return lines.join('\n');
@@ -2605,15 +2663,20 @@ ongkir 10k"></textarea>
         setText('clsGross', fmtRp(m.gross));
         setText('clsAdmin', fmtRp(m.admin));
         setText('clsNet', fmtRp(m.net));
+        setText('clsOngkirPill', 'Ongkir: ' + fmtRp(m.totalOngkir));
+        setText('clsFeePill', 'Fee: ' + fmtRp(m.totalFee));
 
         setText('tfTotal', fmtRp(m.tfTotal));
-        setText('tfSplit', 'Talangan ' + fmtDots(m.tfTal) + ' · Ongkir/Fee ' + fmtDots(m.tfFee));
+        setText('tfTalTxt', 'Talangan ' + fmtDots(m.tfTal));
+        setText('tfSplit', 'Ongkir ' + fmtDots(m.tfOngkir) + ' · Fee ' + fmtDots(m.tfFee));
         setText('tfStatus', 'Lunas ' + fmtDots(m.tfLunas) + ' · Belum ' + fmtDots(m.tfBelum));
 
         setText('cashTotal', fmtRp(m.cashTotal));
-        setText('cashSplit', 'Talangan ' + fmtDots(m.cashTal) + ' · Ongkir/Fee ' + fmtDots(m.cashFee));
+        setText('cashTalTxt', 'Talangan ' + fmtDots(m.cashTal));
+        setText('cashSplit', 'Ongkir ' + fmtDots(m.cashOngkir) + ' · Fee ' + fmtDots(m.cashFee));
         setText('cashAfter', 'Bersih -8%: ' + fmtDots(m.cashAfter));
 
+        var mt = $('btnManType'); if (mt) { mt.textContent = manualType === 'fee' ? 'Fee' : 'Ongkir'; mt.className = 'pill ' + (manualType === 'fee' ? 'pill-amber' : 'pill-purple'); }
         var mp = $('btnManPay'); if (mp) { mp.textContent = manualPay === 'tf' ? 'TF' : 'Cash'; mp.className = 'pill ' + (manualPay === 'tf' ? 'pill-tf' : 'pill-cash'); }
         var mpd = $('btnManPaid'); if (mpd) { mpd.textContent = manualPaid ? 'Lunas' : 'Belum'; mpd.className = 'pill ' + (manualPaid ? 'pill-cash' : 'pill-amber'); }
 
@@ -2622,6 +2685,8 @@ ongkir 10k"></textarea>
         });
 
         var rows = state.closingItems.filter(function (c) {
+          if (closingFilter === 'ongkir') return c.type !== 'fee';
+          if (closingFilter === 'fee') return c.type === 'fee';
           if (closingFilter === 'cash') return c.paymentMethod === 'cash';
           if (closingFilter === 'tf') return c.paymentMethod === 'tf';
           if (closingFilter === 'unpaid') return !c.paid;
@@ -2629,9 +2694,11 @@ ongkir 10k"></textarea>
         });
 
         setHtml('clsList', !rows.length ? '<div class="empty">Kosong</div>' : rows.map(function (c) {
+          var isFee = c.type === 'fee';
           return '<div class="cls-row">' +
-            '<div class="cls-meta"><div class="cls-title">' + esc(c.note || c.type) + '</div>' +
+            '<div class="cls-meta"><div class="cls-title">' + esc(c.note || (isFee ? 'Fee' : 'Ongkir')) + '</div>' +
             '<div class="cls-pills">' +
+            '<button type="button" class="pill ' + (isFee ? 'pill-amber' : 'pill-purple') + '" data-action="cls-type" data-id="' + esc(c.id) + '">' + (isFee ? 'Fee' : 'Ongkir') + '</button>' +
             '<button type="button" class="pill ' + (c.paymentMethod === 'tf' ? 'pill-tf' : 'pill-cash') + '" data-action="cls-pay" data-id="' + esc(c.id) + '">' + (c.paymentMethod === 'tf' ? 'TF' : 'Cash') + '</button>' +
             '<button type="button" class="pill ' + (c.paid ? 'pill-cash' : 'pill-amber') + '" data-action="cls-paid" data-id="' + esc(c.id) + '">' + (c.paid ? 'Lunas' : 'Belum') + '</button>' +
             '</div></div>' +
@@ -2645,9 +2712,10 @@ ongkir 10k"></textarea>
         setText('arcCountLbl', arcs.length + (archivesOpen ? ' ▴' : ' ▾'));
         setHidden('arcList', !archivesOpen);
         setHtml('arcList', !arcs.length ? '<div class="empty">Belum ada arsip</div>' : arcs.map(function (a) {
+          var ongFeeStr = (a.totalOngkir || a.totalFee) ? (' · Ongkir ' + fmtDots(a.totalOngkir || 0) + ' · Fee ' + fmtDots(a.totalFee || 0)) : '';
           return '<button type="button" class="arc-row" data-action="open-arc" data-id="' + esc(a.id) + '">' +
             '<div class="row-between"><strong>' + esc(fmtDate(a.date)) + '</strong><strong class="tabular">' + fmtRp(a.netTotal) + '</strong></div>' +
-            '<div class="muted tabular">' + a.uniqueOrderCount + ' order · Total ' + fmtDots(a.totalGross) + ' · -8% ' + fmtDots(a.admin8) + '</div></button>';
+            '<div class="muted tabular">' + a.uniqueOrderCount + ' order · Total ' + fmtDots(a.totalGross) + ongFeeStr + ' · -8% ' + fmtDots(a.admin8) + '</div></button>';
         }).join(''));
       }
 
@@ -3142,13 +3210,14 @@ ongkir 10k"></textarea>
 
         // Closing
         if (act === 'open-tf-check') { renderTfModal(); return; }
+        if (act === 'toggle-man-type') { manualType = manualType === 'fee' ? 'ongkir' : 'fee'; renderClosing(); return; }
         if (act === 'toggle-man-pay') { manualPay = manualPay === 'tf' ? 'cash' : 'tf'; renderClosing(); return; }
         if (act === 'toggle-man-paid') { manualPaid = !manualPaid; renderClosing(); return; }
         if (act === 'add-manual') {
           var amt = parseRp($('inpManAmt') ? $('inpManAmt').value : 0);
           if (!amt) { toast('Nominal 0'); return; }
           state.closingItems.push({
-            id: uid('c'), sourceOrderId: uid('r'), type: 'ongkir', amount: amt,
+            id: uid('c'), sourceOrderId: uid('r'), type: manualType, amount: amt,
             note: $('inpManNote') ? $('inpManNote').value.trim() : '',
             paymentMethod: manualPay, paid: manualPaid, verifiedTf: false,
             createdAt: timeNow(), date: state.closingDate, isManual: true
@@ -3158,6 +3227,11 @@ ongkir 10k"></textarea>
           save(); renderClosing(); return;
         }
         if (act === 'set-filter') { closingFilter = el.getAttribute('data-filter') || 'all'; renderClosing(); return; }
+        if (act === 'cls-type') {
+          var ct = state.closingItems.find(function (c) { return c.id === el.getAttribute('data-id'); });
+          if (ct) { ct.type = ct.type === 'fee' ? 'ongkir' : 'fee'; save(); renderClosing(); }
+          return;
+        }
         if (act === 'cls-pay') {
           var c1 = state.closingItems.find(function (c) { return c.id === el.getAttribute('data-id'); });
           if (c1) { var nv = c1.paymentMethod === 'tf' ? 'cash' : 'tf'; c1.paymentMethod = nv; syncPay(c1.sourceOrderId, nv); save(); render(); }
@@ -3225,6 +3299,8 @@ ongkir 10k"></textarea>
           setHtml('tutupBody',
             '<input id="tbDate" type="date" class="input" value="' + esc(state.closingDate) + '" />' +
             '<div class="preview-box tabular">' +
+            '<div class="row-between"><span>Ongkir</span><strong>' + fmtRp(cm.totalOngkir) + '</strong></div>' +
+            '<div class="row-between"><span>Fee</span><strong>' + fmtRp(cm.totalFee) + '</strong></div>' +
             '<div class="row-between"><span>Total</span><strong>' + fmtRp(cm.gross) + '</strong></div>' +
             '<div class="row-between"><span>Admin 8%</span><strong>' + fmtRp(cm.admin) + '</strong></div>' +
             '<div class="row-between"><span>Bersih -8%</span><strong>' + fmtRp(cm.net) + '</strong></div></div>'
@@ -3243,14 +3319,18 @@ ongkir 10k"></textarea>
           var modeTb = el.getAttribute('data-m'), td = $('tbDate') ? $('tbDate').value : state.closingDate, mTb = closingCalc();
           var obj = {
             id: uid('a'), date: td, rowCount: state.closingItems.length, uniqueOrderCount: mTb.uniqCount,
-            totalGross: mTb.gross, admin8: mTb.admin, netTotal: mTb.net,
+            totalGross: mTb.gross, totalOngkir: mTb.totalOngkir, totalFee: mTb.totalFee,
+            admin8: mTb.admin, netTotal: mTb.net,
             rowsSnapshot: JSON.parse(JSON.stringify(state.closingItems))
           };
           if (modeTb === 'merge') {
             var old = state.dailyArchives.find(function (a) { return a.date === td; });
             if (old) {
               old.rowCount += obj.rowCount; old.uniqueOrderCount += obj.uniqueOrderCount;
-              old.totalGross += obj.totalGross; old.admin8 = Math.round(old.totalGross * 0.08);
+              old.totalGross += obj.totalGross;
+              old.totalOngkir = (old.totalOngkir || 0) + obj.totalOngkir;
+              old.totalFee = (old.totalFee || 0) + obj.totalFee;
+              old.admin8 = Math.round(old.totalGross * 0.08);
               old.netTotal = old.totalGross - old.admin8;
               old.rowsSnapshot = (old.rowsSnapshot || []).concat(obj.rowsSnapshot);
             } else state.dailyArchives.unshift(obj);
@@ -3265,12 +3345,14 @@ ongkir 10k"></textarea>
           var ar = state.dailyArchives.find(function (a) { return a.id === el.getAttribute('data-id'); });
           if (!ar) return;
           arcViewId = ar.id;
+          var arcSplit = (ar.totalOngkir || ar.totalFee) ? (' · Ongkir ' + fmtDots(ar.totalOngkir || 0) + ' · Fee ' + fmtDots(ar.totalFee || 0)) : '';
           setHtml('arcBody',
             '<div class="preview-box tabular">' +
             '<div class="row-between"><strong>' + esc(fmtDate(ar.date)) + '</strong><strong>' + fmtRp(ar.netTotal) + '</strong></div>' +
-            '<div class="muted">' + ar.uniqueOrderCount + ' order · Total ' + fmtDots(ar.totalGross) + ' · -8% ' + fmtDots(ar.admin8) + '</div></div>' +
+            '<div class="muted">' + ar.uniqueOrderCount + ' order · Total ' + fmtDots(ar.totalGross) + arcSplit + ' · -8% ' + fmtDots(ar.admin8) + '</div></div>' +
             (ar.rowsSnapshot || []).map(function (r, i) {
-              return '<div class="row-between" style="font-size:12px;"><span>' + (i + 1) + '. ' + esc(r.note || r.type) + '</span><strong class="tabular">' + fmtRp(r.amount) + '</strong></div>';
+              var tag = r.type === 'fee' ? 'Fee' : 'Ongkir';
+              return '<div class="row-between" style="font-size:12px;"><span>' + (i + 1) + '. ' + esc(r.note || tag) + ' <span class="muted">(' + tag + ')</span></span><strong class="tabular">' + fmtRp(r.amount) + '</strong></div>';
             }).join('')
           );
           openModal('modalArc'); return;
@@ -3319,14 +3401,15 @@ ongkir 10k"></textarea>
         if (act === 'export-csv-cls') {
           var ln = [['Tanggal', 'Keterangan', 'Jenis', 'Nominal', 'Metode', 'Status', 'Admin8'].map(csvCell).join(',')];
           state.closingItems.forEach(function (c) {
-            ln.push([c.date, c.note, c.type, c.amount, c.paymentMethod.toUpperCase(), c.paid ? 'Lunas' : 'Belum', Math.round(c.amount * 0.08)].map(csvCell).join(','));
+            var jenis = c.type === 'fee' ? 'Fee' : 'Ongkir';
+            ln.push([c.date, c.note, jenis, c.amount, c.paymentMethod.toUpperCase(), c.paid ? 'Lunas' : 'Belum', Math.round(c.amount * 0.08)].map(csvCell).join(','));
           });
           downloadFile('closing-' + state.closingDate + '.csv', '\uFEFF' + ln.join('\r\n'), 'text/csv;charset=utf-8;'); return;
         }
         if (act === 'export-csv-arc') {
-          var la = [['Tanggal', 'Order', 'Total', 'Admin8', 'Bersih'].map(csvCell).join(',')];
+          var la = [['Tanggal', 'Order', 'Ongkir', 'Fee', 'Total', 'Admin8', 'Bersih'].map(csvCell).join(',')];
           state.dailyArchives.forEach(function (a) {
-            la.push([a.date, a.uniqueOrderCount, a.totalGross, a.admin8, a.netTotal].map(csvCell).join(','));
+            la.push([a.date, a.uniqueOrderCount, a.totalOngkir || 0, a.totalFee || 0, a.totalGross, a.admin8, a.netTotal].map(csvCell).join(','));
           });
           downloadFile('arsip-ngurirGosena.csv', '\uFEFF' + la.join('\r\n'), 'text/csv;charset=utf-8;'); return;
         }

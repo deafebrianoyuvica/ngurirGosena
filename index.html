@@ -1,43 +1,43 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light"><head>
+<html lang="id" data-theme="light" style="--header-h: 50px;"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Gosena v8.5</title>
+<title>Gosena</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080C'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='%23111117' stroke='%236E66FF' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='800' fill='%23F4F4F7'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B10'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='800' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E">
 <style>
 /* =========================================================
-   1. DESIGN TOKENS — Opsi A: Minimalist Precision (Linear/Nothing)
+   1. DESIGN TOKENS — Minimalist Precision & True OLED Dark
    ========================================================= */
 :root {
-  --bg: #F6F6F8;
+  --bg: #F6F7F9;
   --card: #FFFFFF;
-  --surface: #EFEFF3;
-  --surface-hover: #E6E6EC;
-  --border: #E4E4EA;
-  --border-strong: #CFCFD8;
-  --text: #0C0C10;
-  --text-2: #4A4A57;
-  --muted: #767687;
+  --surface: #ECEEF2;
+  --surface-hover: #E3E6EC;
+  --border: #E2E5EC;
+  --border-strong: #C9CED8;
+  --text: #111318;
+  --text-2: #4A5160;
+  --muted: #6B7280;
   --accent: #5B53E8;
-  --accent-hover: #4B43D6;
+  --accent-hover: #4B43D4;
   --accent-soft: #EFEFFE;
   --accent-text: #FFFFFF;
-  --ok: #0D7A6E;
-  --ok-bg: #E7F7F4;
-  --ok-border: #B3E5DC;
-  --warn: #B45309;
-  --warn-bg: #FEF4E2;
-  --warn-border: #F8D48E;
-  --bad: #C0262D;
-  --bad-bg: #FDECEC;
-  --bad-border: #F7B7BA;
-  --tf-accent: #5B53E8;
-  --tf-bg: #EFEFFE;
-  --tf-text: #3A33B8;
+  --ok: #15803D;
+  --ok-bg: #DCFCE7;
+  --ok-border: #86EFAC;
+  --warn: #A16207;
+  --warn-bg: #FEF9C3;
+  --warn-border: #FACC15;
+  --bad: #DC2626;
+  --bad-bg: #FEE2E2;
+  --bad-border: #FCA5A5;
+  --tf-accent: #4F46E5;
+  --tf-bg: #EEF2FF;
+  --tf-text: #3730A3;
   --dock-bg: #FFFFFF;
   --dock-shadow: 0 8px 28px rgba(12, 12, 16, 0.12);
   --backdrop: rgba(12, 12, 16, 0.44);
@@ -51,42 +51,41 @@
   --fs-lg: 20px;
 
   --header-h: 50px;
-  --nav-h: 56px;
   --radius: 14px;
   --radius-sm: 9px;
 }
 
 html[data-theme="dark"] {
-  --bg: #08080C;
-  --card: #111117;
-  --surface: #181822;
-  --surface-hover: #21212E;
-  --border: #222230;
-  --border-strong: #323246;
-  --text: #F4F4F7;
-  --text-2: #B9B9C8;
-  --muted: #7E7E94;
+  --bg: #0B0B10;
+  --card: #121218;
+  --surface: #1A1A23;
+  --surface-hover: #242430;
+  --border: #262634;
+  --border-strong: #37374A;
+  --text: #F4F4F8;
+  --text-2: #C2C5D0;
+  --muted: #8E93A6;
   --accent: #6E66FF;
-  --accent-hover: #5D54EE;
-  --accent-soft: #1B1A34;
+  --accent-hover: #5B53EB;
+  --accent-soft: #1D1B38;
   --accent-text: #FFFFFF;
   --ok: #34D399;
-  --ok-bg: #0D231E;
-  --ok-border: #1C473C;
-  --warn: #FBBF24;
-  --warn-bg: #271E0B;
-  --warn-border: #4D3B14;
+  --ok-bg: #0D281E;
+  --ok-border: #1D5A43;
+  --warn: #FACC15;
+  --warn-bg: #2B2208;
+  --warn-border: #695314;
   --bad: #F87171;
-  --bad-bg: #291214;
-  --bad-border: #552328;
+  --bad-bg: #2B1214;
+  --bad-border: #5B2226;
   --tf-accent: #818CF8;
-  --tf-bg: #181A33;
+  --tf-bg: #1B1D36;
   --tf-text: #C7D2FE;
   --dock-bg: #14141C;
   --dock-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
   --backdrop: rgba(0, 0, 0, 0.7);
-  --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.65);
-  --shadow-ghost: 0 10px 24px rgba(0, 0, 0, 0.7);
+  --shadow-sheet: 0 -10px 34px rgba(0, 0, 0, 0.62);
+  --shadow-ghost: 0 10px 24px rgba(0, 0, 0, 0.68);
 }
 
 /* =========================================================
@@ -106,7 +105,7 @@ html, body {
   font-size: var(--fs-sm);
   line-height: 1.4;
   overflow-x: clip;
-  scroll-padding-top: calc(var(--header-h, 50px) + 54px);
+  scroll-padding-top: calc(var(--header-h, 50px) + 56px);
   min-height: 100vh;
 }
 
@@ -122,13 +121,21 @@ button {
   padding: 0;
 }
 
-svg.ico-svg {
+.hidden { display: none !important; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.svg-ico {
+  width: 18px;
+  height: 18px;
   display: block;
   flex-shrink: 0;
 }
-
-.hidden { display: none !important; }
-.tabular { font-variant-numeric: tabular-nums; }
+.svg-ico-sm {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+}
 
 /* =========================================================
    3. STICKY HEADER & SUB-BARS (NO BLUR)
@@ -150,44 +157,36 @@ svg.ico-svg {
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+.status-dot.wake {
+  background: var(--accent);
+}
+.status-dot.offline {
+  background: var(--warn);
 }
 
 .brand-title {
   font-size: var(--fs-md);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--text);
   white-space: nowrap;
 }
 
-.brand-ver {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1px 6px;
-  border-radius: 999px;
-  letter-spacing: 0.01em;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--border-strong);
-  flex-shrink: 0;
-  transition: background-color 150ms ease-out;
-}
-.status-dot.wake { background: var(--ok); }
-.status-dot.offline { background: var(--warn); }
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .icon-btn {
@@ -198,15 +197,22 @@ svg.ico-svg {
   align-items: center;
   justify-content: center;
   color: var(--text-2);
-  background: transparent;
-  border: 1px solid transparent;
-  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out, border-color 130ms ease-out, color 130ms ease-out;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out, color 130ms ease-out, border-color 130ms ease-out;
 }
-.icon-btn:hover { background: var(--surface); color: var(--text); }
+.icon-btn:hover { background: var(--surface-hover); color: var(--text); }
 .icon-btn.active {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent);
+}
+.icon-btn.plain {
+  background: transparent;
+  border-color: transparent;
+}
+.icon-btn.plain:hover {
+  background: var(--surface);
 }
 
 .update-banner {
@@ -274,34 +280,27 @@ svg.ico-svg {
 .tab-pane {
   animation: tabEnter 150ms ease-out;
 }
-.tab-pane.order-pad { padding-bottom: 162px; }
-.tab-pane.closing-pad { padding-bottom: 106px; }
-.tab-pane.data-pad { padding-bottom: 96px; }
+.tab-pane.order-pad { padding-bottom: 196px; }
+.tab-pane.closing-pad { padding-bottom: 104px; }
+.tab-pane.data-pad { padding-bottom: 92px; }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 11px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
 .card-title {
   font-size: var(--fs-md);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   margin: 0 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-
-.card-sub {
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  margin: -4px 0 9px;
-  line-height: 1.45;
 }
 
 .tiny-lbl {
@@ -315,7 +314,7 @@ svg.ico-svg {
 .input, .textarea, .select {
   width: 100%;
   background: var(--surface);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   font-size: var(--fs-sm);
@@ -327,13 +326,9 @@ svg.ico-svg {
   border-color: var(--accent);
   background: var(--card);
 }
-.input::placeholder, .textarea::placeholder {
-  color: var(--muted);
-}
 .textarea {
   min-height: 110px;
   resize: vertical;
-  border-color: var(--border);
 }
 
 /* =========================================================
@@ -360,10 +355,10 @@ svg.ico-svg {
   border-color: var(--accent);
   color: var(--accent-text);
 }
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-primary:hover { background: var(--accent-hover); }
 .btn-soft {
   background: var(--surface);
-  border-color: transparent;
+  border-color: var(--border);
   color: var(--text);
 }
 .btn-soft:hover { background: var(--surface-hover); }
@@ -384,8 +379,8 @@ svg.ico-svg {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 11px;
+  gap: 6px;
+  padding: 6px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -402,13 +397,23 @@ svg.ico-svg {
 }
 .slot-pill.add-slot {
   background: var(--surface);
-  border-color: transparent;
+  border-style: dashed;
+  border-color: var(--border-strong);
   color: var(--text);
 }
 
+.slot-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.slot-dot.unpaid { background: #EAB308; }
+.slot-dot.paid { background: #22C55E; }
+
 .filter-chip {
   flex: 0 0 auto;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--card);
@@ -427,7 +432,6 @@ svg.ico-svg {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
   padding: 2px 7px;
   border-radius: 999px;
   font-size: var(--fs-xs);
@@ -448,9 +452,9 @@ svg.ico-svg {
   border-color: var(--warn-border);
 }
 .pill-ok {
-  background: var(--surface);
-  color: var(--text-2);
-  border-color: var(--border);
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-border);
 }
 .pill-bad {
   background: var(--bad-bg);
@@ -474,13 +478,14 @@ svg.ico-svg {
 .seg-toggle {
   display: inline-flex;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 2px;
   flex-shrink: 0;
 }
 .seg-btn {
-  padding: 6px 12px;
-  border-radius: 7px;
+  padding: 6px 11px;
+  border-radius: 6px;
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--muted);
@@ -498,7 +503,7 @@ svg.ico-svg {
 }
 
 /* =========================================================
-   6. TAB ORDER: IDENTITY, GROUPS, ITEMS (OPSI 1A, LESS BOXY)
+   6. TAB ORDER: IDENTITY, BANNER, GROUPS, ITEMS (OPSI 1A)
    ========================================================= */
 .cust-row {
   display: flex;
@@ -521,11 +526,33 @@ svg.ico-svg {
   min-width: 170px;
 }
 
+.group-pay-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  margin-bottom: 6px;
+  border: 1px solid transparent;
+}
+.group-pay-summary.unpaid {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+.group-pay-summary.paid {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-border);
+}
+
 .insert-group-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 4px 2px;
+  margin: 5px 0;
 }
 .insert-group-line {
   flex: 1;
@@ -537,40 +564,69 @@ svg.ico-svg {
   align-items: center;
   gap: 4px;
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--border);
+  background: var(--card);
+  border: 1px dashed var(--border-strong);
   border-radius: 999px;
-  padding: 2px 9px;
-  transition: transform 120ms ease-out, opacity 120ms ease-out, border-color 130ms ease-out, color 130ms ease-out, background-color 130ms ease-out;
+  padding: 3px 10px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out, border-color 130ms ease-out, color 130ms ease-out;
 }
 .insert-group-btn:hover {
   color: var(--accent);
   border-color: var(--accent);
-  background: var(--accent-soft);
 }
 
 .group-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 11px;
+  padding: 10px;
   transition: border-color 130ms ease-out, opacity 130ms ease-out;
+}
+.group-card.is-unpaid {
+  border-color: var(--warn-border);
+  border-left: 3px solid var(--warn-border);
+}
+.group-card.is-paid {
+  border-color: var(--ok-border);
+  border-left: 3px solid var(--ok);
 }
 .group-card.drop-target {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
+
+.group-pay-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  margin-bottom: 8px;
+  border: 1px solid transparent;
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out;
+}
+.group-pay-bar.unpaid {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+.group-pay-bar.paid {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border-color: var(--ok-border);
+}
+
 .group-head {
   display: flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
-}
-.group-head .input {
-  font-weight: 700;
-  font-size: var(--fs-sm);
 }
 .group-price-grid {
   display: grid;
@@ -597,27 +653,24 @@ svg.ico-svg {
 .items-list {
   display: flex;
   flex-direction: column;
-  margin: 4px 0 8px;
-  border-top: 1px solid var(--border);
+  gap: 6px;
+  margin: 6px 0 8px;
 }
 
-/* Opsi 1A — 2-Tier Spacious Clean Item Row */
+/* Opsi 1A — 2-Tier Spacious Item Row */
 .item-row {
-  background: transparent;
-  border-bottom: 1px solid var(--border);
-  padding: 5px 0 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px 4px 2px;
   transition: opacity 130ms ease-out, border-color 130ms ease-out, transform 120ms ease-out;
 }
-.item-row:last-child { border-bottom: none; }
 .item-row.dragging-src {
   opacity: 0.35;
+  border-style: dashed;
 }
-.item-row.drop-before {
-  border-top: 2px solid var(--accent);
-}
-.item-row.drop-after {
-  border-bottom: 2px solid var(--accent);
-}
+.item-row.drop-before { border-top: 2px solid var(--accent); }
+.item-row.drop-after { border-bottom: 2px solid var(--accent); }
 .item-tier-1 {
   display: flex;
   align-items: center;
@@ -628,7 +681,7 @@ svg.ico-svg {
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  padding: 3px 2px 1px 40px;
+  padding: 3px 2px 2px 42px;
 }
 
 .drag-handle.item-drag {
@@ -640,8 +693,8 @@ svg.ico-svg {
   align-items: center;
   justify-content: center;
   color: var(--muted);
-  opacity: 0.58;
-  border-radius: 7px;
+  opacity: 0.65;
+  border-radius: 6px;
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -649,7 +702,7 @@ svg.ico-svg {
 }
 .drag-handle.item-drag:active {
   opacity: 1;
-  background: var(--surface);
+  background: var(--surface-hover);
   transform: scale(0.94);
 }
 
@@ -660,53 +713,28 @@ svg.ico-svg {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  cursor: pointer;
 }
 .item-chk {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 19px;
-  height: 19px;
-  border-radius: 6px;
-  border: 1.5px solid var(--border-strong);
-  background: var(--card);
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
   cursor: pointer;
   margin: 0;
-  display: inline-grid;
-  place-content: center;
-  transition: background-color 120ms ease-out, border-color 120ms ease-out;
 }
-.item-chk:checked {
-  background: var(--accent);
-  border-color: var(--accent);
-  animation: checkPop 140ms ease-out;
-}
-.item-chk:checked::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-}
+.item-chk:checked { animation: checkPop 140ms ease-out; }
 
 .item-inp {
   flex: 1;
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid transparent;
-  border-radius: 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
   padding: 7px 9px;
   font-size: var(--fs-sm);
   color: var(--text);
   outline: none;
-  transition: border-color 120ms ease-out, background-color 120ms ease-out;
 }
-.item-inp:focus {
-  background: var(--card);
-  border-color: var(--accent);
-}
+.item-inp:focus { border-color: var(--accent); }
 .item-inp.done {
   text-decoration: line-through;
   color: var(--muted);
@@ -719,17 +747,14 @@ svg.ico-svg {
 }
 
 .habis-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 9px;
+  padding: 4px 9px;
   border-radius: 999px;
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
-  background: var(--surface);
-  border: 1px solid transparent;
-  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out, color 130ms ease-out, border-color 130ms ease-out;
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out, color 130ms ease-out;
 }
 .habis-btn.on {
   background: var(--bad-bg);
@@ -739,8 +764,8 @@ svg.ico-svg {
 
 .row-sec-btn {
   width: 30px;
-  height: 26px;
-  border-radius: 7px;
+  height: 28px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -749,7 +774,7 @@ svg.ico-svg {
   border: 1px solid transparent;
   transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
 }
-.row-sec-btn:hover { background: var(--surface); color: var(--text); }
+.row-sec-btn:hover { background: var(--surface-hover); color: var(--text); }
 .row-sec-btn.del:hover { color: var(--bad); background: var(--bad-bg); }
 
 .drag-ghost {
@@ -770,21 +795,19 @@ svg.ico-svg {
   transform: translate(-18px, -24px);
 }
 
-/* Order quick utility grid */
 .util-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
-/* Cash Change Row */
 .cash-change-row {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 9px;
-  padding-top: 9px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 .cash-input-wrap {
@@ -809,37 +832,41 @@ svg.ico-svg {
 .cash-change-txt.ok { color: var(--ok); }
 .cash-change-txt.warn { color: var(--warn); }
 
-/* Floating Total Pill Bar (Tab Order) */
+/* Floating Total Pill hovering cleanly above Floating Dock */
 .order-sticky-total {
   position: fixed;
   left: 10px;
   right: 10px;
-  bottom: calc(var(--nav-h, 56px) + 18px + env(safe-area-inset-bottom, 0px));
+  bottom: 76px;
   max-width: 660px;
   margin: 0 auto;
   z-index: 35;
   background: var(--card);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--dock-shadow);
-  padding: 9px 12px;
+  padding: 10px 12px;
 }
-.order-sticky-inner {
+.order-total-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+}
+.total-micro {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.1;
 }
 .total-line {
   font-size: var(--fs-lg);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text);
   line-height: 1.15;
-}
-.total-sub {
-  font-size: var(--fs-xs);
-  color: var(--muted);
 }
 .send-btns {
   display: flex;
@@ -847,9 +874,27 @@ svg.ico-svg {
   gap: 6px;
   flex-shrink: 0;
 }
+.order-total-breakdown {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.breakdown-profit {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ok);
+}
+.breakdown-talangan {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
 
 /* =========================================================
-   7. TAB CLOSING — HUD GEOMETRIC SUMMARY
+   7. TAB CLOSING — GEOMETRIC HUD
    ========================================================= */
 .summary-card {
   position: relative;
@@ -857,8 +902,8 @@ svg.ico-svg {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 13px 10px 12px;
-  margin-bottom: 9px;
+  padding: 14px 10px 12px;
+  margin-bottom: 8px;
 }
 .summary-card::before {
   content: "";
@@ -867,25 +912,19 @@ svg.ico-svg {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background: linear-gradient(90deg, var(--accent), var(--ok));
 }
 .sum-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
   text-align: center;
 }
-.sum-col {
-  padding: 0 6px;
-  border-right: 1px solid var(--border);
-}
-.sum-col:last-child { border-right: none; }
 .sum-lbl {
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 .sum-val {
   font-size: var(--fs-md);
@@ -901,8 +940,8 @@ svg.ico-svg {
   border: 1px solid var(--border);
   border-left: 3px solid var(--tf-accent);
   border-radius: var(--radius);
-  padding: 11px 13px;
-  margin-bottom: 9px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -911,7 +950,6 @@ svg.ico-svg {
 .tf-val {
   font-size: var(--fs-lg);
   font-weight: 800;
-  letter-spacing: -0.02em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
@@ -934,8 +972,12 @@ svg.ico-svg {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 11px;
-  margin-bottom: 7px;
+  padding: 10px;
+  margin-bottom: 6px;
+}
+/* Option C: Green left accent for Lunas rows */
+.cls-row.is-lunas {
+  border-left: 3px solid var(--ok);
 }
 .cls-top {
   display: flex;
@@ -979,7 +1021,7 @@ svg.ico-svg {
 
 .closing-actions-bar {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1fr;
   gap: 6px;
   margin-top: 10px;
 }
@@ -989,7 +1031,7 @@ svg.ico-svg {
   color: var(--muted);
   padding: 24px 14px;
   font-size: var(--fs-sm);
-  border: 1px solid var(--border);
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
   background: var(--card);
 }
@@ -1002,7 +1044,7 @@ svg.ico-svg {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--border);
   font-size: var(--fs-sm);
 }
@@ -1012,63 +1054,53 @@ svg.ico-svg {
   grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
-.pwa-dl-grid {
+.pwa-btn-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 .risk-zone {
-  margin-top: 20px;
+  margin-top: 18px;
   border-color: var(--bad-border);
 }
 
 /* =========================================================
-   9. FLOATING DOCK NAVIGATION (NO BLUR)
+   9. FLOATING DOCK NAVIGATION
    ========================================================= */
 .bottom-nav {
   position: fixed;
+  bottom: 10px;
   left: 12px;
   right: 12px;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   max-width: 440px;
   margin: 0 auto;
-  height: var(--nav-h, 56px);
+  height: 58px;
   z-index: 40;
   background: var(--dock-bg);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: var(--dock-shadow);
+  padding: 5px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 5px;
   gap: 4px;
 }
 .nav-btn {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  border-radius: 13px;
+  border-radius: 15px;
   font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--muted);
-  transition: transform 120ms ease-out, opacity 120ms ease-out, color 130ms ease-out, background-color 130ms ease-out;
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 130ms ease-out, color 130ms ease-out;
 }
 .nav-btn.active {
-  color: var(--accent);
   background: var(--accent-soft);
-  font-weight: 700;
-}
-.nav-btn.active::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  width: 18px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: var(--accent);
+  color: var(--accent);
+  font-weight: 800;
 }
 
 /* =========================================================
@@ -1113,7 +1145,6 @@ svg.ico-svg {
   justify-content: space-between;
   font-size: var(--fs-md);
   font-weight: 800;
-  letter-spacing: -0.015em;
 }
 .modal-body {
   padding: 12px 14px;
@@ -1128,7 +1159,7 @@ svg.ico-svg {
   gap: 8px;
 }
 
-/* Pocket Calculator — Borderless calm keys */
+/* Standalone Pocket Calculator — Borderless calm keys */
 .calc-display {
   background: var(--surface);
   border-radius: var(--radius);
@@ -1162,28 +1193,22 @@ svg.ico-svg {
   font-size: var(--fs-md);
   font-weight: 700;
   border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out;
 }
 .calc-key:hover { background: var(--surface-hover); }
-.calc-key.op {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.calc-key.eq {
-  background: var(--accent);
-  color: var(--accent-text);
-}
-.calc-key.clr {
-  background: var(--bad-bg);
-  color: var(--bad);
-}
+.calc-key.op { background: var(--accent-soft); color: var(--accent); }
+.calc-key.eq { background: var(--accent); color: var(--accent-text); }
+.calc-key.clr { background: var(--bad-bg); color: var(--bad); }
 
 /* Nota Text & Canvas Preview */
 .nota-pre {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
+  padding: 10px 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: var(--fs-xs);
   line-height: 1.5;
@@ -1203,11 +1228,11 @@ svg.ico-svg {
   border: 1px solid var(--border);
 }
 
-/* Toast — adaptive above Floating Total Pill / Dock */
+/* Toast */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--nav-h, 56px) + 26px + env(safe-area-inset-bottom, 0px));
+  bottom: 78px;
   transform: translateX(-50%);
   z-index: 150;
   background: var(--text);
@@ -1223,9 +1248,6 @@ svg.ico-svg {
   box-shadow: var(--shadow-ghost);
   animation: sheetSlideUp 150ms ease-out;
 }
-.toast.on-order {
-  bottom: calc(var(--nav-h, 56px) + 88px + env(safe-area-inset-bottom, 0px));
-}
 .toast-undo {
   color: var(--accent);
   background: var(--card);
@@ -1240,7 +1262,7 @@ svg.ico-svg {
    ========================================================= */
 .btn:active, .slot-pill:active, .filter-chip:active, .icon-btn:active,
 .calc-key:active, .cash-chip:active, .habis-btn:active, .seg-btn:active,
-.insert-group-btn:active, .row-sec-btn:active, .pill:active {
+.insert-group-btn:active, .row-sec-btn:active, .group-pay-bar:active {
   transform: scale(0.96);
   opacity: 0.9;
 }
@@ -1283,18 +1305,20 @@ svg.ico-svg {
 <!-- STICKY HEADER -->
 <header class="app-header">
   <div class="brand-wrap">
+    <span class="status-dot" id="headerStatusDot" title="Siap"></span>
     <span class="brand-title">Gosena</span>
-    <span class="brand-ver">v8.5</span>
-    <span id="statusDot" class="status-dot" title="Status perangkat"></span>
   </div>
   <div class="header-actions">
     <button type="button" class="icon-btn" id="btnOpenCalc" title="Kalkulator Saku" aria-label="Kalkulator Saku">
-      <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path></svg>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
     </button>
     <button type="button" class="icon-btn" id="btnWakeLock" title="Layar Tetap Nyala" aria-label="Layar Tetap Nyala">
-      <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
     </button>
-    <button type="button" class="icon-btn" id="btnTheme" title="Ganti Tema" aria-label="Ganti Tema"></button>
+    <button type="button" class="icon-btn" id="btnTheme" title="Ganti Tema" aria-label="Ganti Tema">
+      <svg class="svg-ico" id="icoThemeMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="svg-ico hidden" id="icoThemeSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
   </div>
 </header>
 
@@ -1306,7 +1330,7 @@ svg.ico-svg {
 <main class="main-wrap">
 
   <!-- ===================== TAB ORDER ===================== -->
-  <section id="tabOrder" class="tab-pane order-pad">
+  <section id="tabOrder" class="tab-pane order-pad hidden">
     <div id="slotBar" class="slot-bar-sticky"></div>
 
     <!-- Customer Identity Block -->
@@ -1314,7 +1338,7 @@ svg.ico-svg {
       <div class="cust-row">
         <input type="text" id="inpCustName" class="input" placeholder="Nama penerima / pelanggan" autocomplete="off">
         <div class="seg-toggle" role="group" aria-label="Metode pembayaran">
-          <button type="button" class="seg-btn" id="btnPayCash">Cash</button>
+          <button type="button" class="seg-btn active" id="btnPayCash">Cash</button>
           <button type="button" class="seg-btn" id="btnPayTF">TF</button>
         </div>
       </div>
@@ -1322,43 +1346,31 @@ svg.ico-svg {
         <div class="cust-wa-wrap">
           <input type="tel" id="inpCustWa" class="input" placeholder="No. WA (opsional)" style="padding:6px 9px;">
           <button type="button" class="btn btn-sm btn-soft" id="btnOpenWA">
-            <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-            <span>WA</span>
+            <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            WA
           </button>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button type="button" class="btn btn-sm btn-soft" id="btnPickPreset">
-            <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
-            <span>Preset</span>
-          </button>
-          <button type="button" class="btn btn-sm btn-danger hidden" id="btnDeleteSlot">
-            <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
-            <span>Hapus Slot</span>
-          </button>
+          <button type="button" class="btn btn-sm btn-soft" id="btnPickPreset">Preset</button>
+          <button type="button" class="btn btn-sm btn-danger hidden" id="btnDeleteSlot">Hapus Slot</button>
         </div>
       </div>
     </div>
 
-    <!-- Groups Container (includes inline + Grup bars) -->
+    <!-- Live Group Payment Summary Banner -->
+    <div id="groupPaySummary" class="group-pay-summary paid hidden"><svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Semua 1 grup/warung sudah dibayar</span></div>
+
+    <!-- Groups Container -->
     <div id="groupsWrap"></div>
 
     <!-- Quick Utilities -->
     <div class="util-grid">
-      <button type="button" class="btn btn-soft btn-sm" id="btnPasteWA">
-        <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z"></path><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path><path d="M16 4h2a2 2 0 0 1 2 2v4"></path><path d="M21 14H11"></path><path d="m15 10-4 4 4 4"></path></svg>
-        <span>Tempel WA</span>
-      </button>
-      <button type="button" class="btn btn-soft btn-sm" id="btnOrderNota">
-        <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h4"></path></svg>
-        <span>Salin Struk</span>
-      </button>
-      <button type="button" class="btn btn-soft btn-sm" id="btnResetSlot">
-        <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-        <span>Reset Slot</span>
-      </button>
+      <button type="button" class="btn btn-soft btn-sm" id="btnPasteWA">Tempel WA</button>
+      <button type="button" class="btn btn-soft btn-sm" id="btnOrderNota">Salin Struk</button>
+      <button type="button" class="btn btn-soft btn-sm" id="btnResetSlot">Reset Slot</button>
     </div>
 
-    <!-- Ongkir & Conditional Cash Payment -->
+    <!-- Ongkir & Conditional Cash Card -->
     <div class="card">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
         <div style="flex:1;">
@@ -1382,20 +1394,21 @@ svg.ico-svg {
       </div>
     </div>
 
-    <!-- Floating Total Pill Bar -->
+    <!-- Floating Total Pill above Floating Dock -->
     <div class="order-sticky-total" id="orderStickyTotal">
-      <div class="order-sticky-inner">
+      <div class="order-total-top">
         <div style="min-width:0;">
+          <div class="total-micro">TOTAL</div>
           <div class="total-line tabular" id="slotTotal">Rp 0</div>
-          <div class="total-sub tabular" id="slotTotalSub">Talangan Rp 0 + Ongkir Rp 0</div>
         </div>
         <div class="send-btns">
-          <button type="button" class="btn btn-primary btn-sm" id="btnSendSlot">
-            <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
-            <span>Kirim Closing</span>
-          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSendSlot">Kirim Closing</button>
           <button type="button" class="btn btn-soft btn-sm" id="btnSendAll">Kirim Semua</button>
         </div>
+      </div>
+      <div class="order-total-breakdown">
+        <div class="breakdown-profit tabular" id="slotProfitLine">Untung: Rp 0 (Ongkir Rp 0 + Fee Rp 0)</div>
+        <div class="breakdown-talangan tabular" id="slotTalanganLine">Talangan: Rp 0</div>
       </div>
     </div>
   </section>
@@ -1404,25 +1417,25 @@ svg.ico-svg {
   <section id="tabClosing" class="tab-pane closing-pad hidden">
     <div class="summary-card">
       <div class="sum-grid">
-        <div class="sum-col">
+        <div>
           <div class="sum-lbl">Total</div>
-          <div class="sum-val" id="sumGross">Rp 0</div>
+          <div class="sum-val" id="sumGross">Rp 106.000</div>
         </div>
-        <div class="sum-col">
+        <div>
           <div class="sum-lbl">Admin 8%</div>
-          <div class="sum-val adm" id="sumAdmin">Rp 0</div>
+          <div class="sum-val adm" id="sumAdmin">Rp 8.480</div>
         </div>
-        <div class="sum-col">
+        <div>
           <div class="sum-lbl">Bersih -8%</div>
-          <div class="sum-val net" id="sumNet">Rp 0</div>
+          <div class="sum-val net" id="sumNet">Rp 97.520</div>
         </div>
       </div>
     </div>
 
     <div class="tf-card">
       <div>
-        <div class="sum-lbl" style="text-align:left;margin:0 0 2px;">Total TF (Talangan + Ongkir)</div>
-        <div class="total-sub tabular" id="tfBreakdown">0 order TF · Tanpa fee dobel</div>
+        <div class="sum-lbl" style="text-align:left;margin:0;">Total TF (Talangan + Ongkir)</div>
+        <div class="tiny-lbl tabular" id="tfBreakdown" style="margin:2px 0 0;">0 order TF · Talangan Rp 0 + Ongkir Rp 0</div>
       </div>
       <div class="tf-val" id="tfTotalVal">Rp 0</div>
     </div>
@@ -1432,27 +1445,39 @@ svg.ico-svg {
     <div id="closingList"></div>
 
     <div class="closing-actions-bar">
-      <button type="button" class="btn btn-primary btn-sm" id="btnCopyClosing">
-        <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-        <span>Salin Closingan</span>
-      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnCopyClosing">Salin Closingan</button>
       <button type="button" class="btn btn-soft btn-sm" id="btnCopyFull">Salin Lengkap</button>
-      <button type="button" class="btn btn-soft btn-sm" id="btnOpenTFModal">
-        <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
-        <span>Cek Mutasi TF</span>
-      </button>
+      <button type="button" class="btn btn-soft btn-sm" id="btnOpenTFModal">Cek Mutasi TF</button>
     </div>
   </section>
 
   <!-- ===================== TAB DATA ===================== -->
-  <section id="tabData" class="tab-pane data-pad hidden">
+  <section id="tabData" class="tab-pane data-pad">
+    <div class="card">
+      <div class="card-title">
+        <span>File Aplikasi (PWA)</span>
+      </div>
+      <div class="tiny-lbl" style="margin-bottom:8px;">Unduh langsung file siap unggah ke GitHub Pages.</div>
+      <div class="pwa-btn-grid">
+        <button type="button" class="btn btn-soft btn-sm" id="btnDlIndex">
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          index.html
+        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnDlManifest">
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          manifest.json
+        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnDlSW">
+          <svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          sw.js
+        </button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">
         <span>Preset Pelanggan</span>
-        <button type="button" class="btn btn-primary btn-sm" id="btnSavePreset">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>
-          <span>Simpan Slot Ini</span>
-        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSavePreset">+ Simpan Slot Ini</button>
       </div>
       <div id="presetList"></div>
     </div>
@@ -1460,48 +1485,17 @@ svg.ico-svg {
     <div class="card">
       <div class="card-title">Arsip &amp; Ekspor CSV</div>
       <div class="data-btn-grid" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-soft btn-sm" id="btnArchiveToday">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
-          <span>Arsipkan Hari Ini</span>
-        </button>
-        <button type="button" class="btn btn-soft btn-sm" id="btnExportCSV">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          <span>Ekspor CSV</span>
-        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnArchiveToday">Arsipkan Hari Ini</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnExportCSV">Ekspor CSV</button>
       </div>
       <div id="archiveList"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">File Aplikasi (PWA)</div>
-      <div class="card-sub">Unduh file untuk diunggah ke repository GitHub Pages <code>ngurirGosena</code>.</div>
-      <div class="pwa-dl-grid">
-        <button type="button" class="btn btn-soft btn-sm" id="btnDlIndex">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          <span>index.html</span>
-        </button>
-        <button type="button" class="btn btn-soft btn-sm" id="btnDlManifest">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          <span>manifest.json</span>
-        </button>
-        <button type="button" class="btn btn-soft btn-sm" id="btnDlSw">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          <span>sw.js</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="card">
       <div class="card-title">Cadangkan / Pulihkan (JSON)</div>
       <div class="data-btn-grid">
-        <button type="button" class="btn btn-soft btn-sm" id="btnExportJSON">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-          <span>Unduh Backup</span>
-        </button>
-        <button type="button" class="btn btn-soft btn-sm" id="btnImportJSON">
-          <svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>
-          <span>Pulihkan Backup</span>
-        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnExportJSON">Unduh Backup</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btnImportJSON">Pulihkan Backup</button>
       </div>
       <input type="file" id="fileImportJSON" accept=".json,application/json" class="hidden">
     </div>
@@ -1523,12 +1517,7 @@ svg.ico-svg {
     </div>
 
     <div class="card risk-zone">
-      <div class="card-title" style="color:var(--bad);">
-        <span style="display:inline-flex;align-items:center;gap:6px;">
-          <svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
-          <span>Zona Risiko</span>
-        </span>
-      </div>
+      <div class="card-title" style="color:var(--bad);">Zona Risiko</div>
       <div class="data-btn-grid">
         <button type="button" class="btn btn-danger btn-sm" id="btnClearClosing">Hapus Closing</button>
         <button type="button" class="btn btn-danger btn-sm" id="btnResetAll">Reset Semua Data</button>
@@ -1538,32 +1527,32 @@ svg.ico-svg {
 
 </main>
 
-<!-- FLOATING DOCK NAVIGATION -->
+<!-- FLOATING DOCK -->
 <nav class="bottom-nav" aria-label="Navigasi utama">
-  <button type="button" class="nav-btn active" data-tab="order">
-    <svg class="ico-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>
+  <button type="button" class="nav-btn" data-tab="order">
+    <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
     <span>Order</span>
   </button>
   <button type="button" class="nav-btn" data-tab="closing">
-    <svg class="ico-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+    <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
     <span>Closing</span>
   </button>
-  <button type="button" class="nav-btn" data-tab="data">
-    <svg class="ico-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+  <button type="button" class="nav-btn active" data-tab="data">
+    <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
     <span>Data</span>
   </button>
 </nav>
 
 <!-- ===================== MODALS ===================== -->
 
-<!-- 1. Pocket Calculator (Standalone, borderless, no auto-apply) -->
+<!-- 1. Standalone Pocket Calculator -->
 <div id="modalCalc" class="modal-backdrop hidden" data-close="modalCalc">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span>Kalkulator Saku</span>
-      <button type="button" class="icon-btn" data-close="modalCalc" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalCalc" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
@@ -1573,7 +1562,9 @@ svg.ico-svg {
       </div>
       <div class="calc-grid" id="calcGrid">
         <button type="button" class="calc-key clr" data-ck="C">C</button>
-        <button type="button" class="calc-key op" data-ck="DEL">⌫</button>
+        <button type="button" class="calc-key op" data-ck="DEL" aria-label="Hapus">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+        </button>
         <button type="button" class="calc-key op" data-ck="÷">÷</button>
         <button type="button" class="calc-key op" data-ck="×">×</button>
 
@@ -1607,8 +1598,8 @@ svg.ico-svg {
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span>Tempel Pesanan WA</span>
-      <button type="button" class="icon-btn" data-close="modalWA" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalWA" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
@@ -1626,18 +1617,33 @@ Toko Maju:
   </div>
 </div>
 
-<!-- 3. Closing & Order Nota Modal (Plain-text first + optional PNG) -->
+<!-- 3. Closing & Order Nota Modal (with Muat Order) -->
 <div id="modalClosingNota" class="modal-backdrop hidden" data-close="modalClosingNota">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
     <div class="modal-head">
-      <span id="notaModalTitle">Nota Transaksi</span>
-      <button type="button" class="icon-btn" data-close="modalClosingNota" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <span id="notaModalTitle">Nota — Ninik</span>
+      <button type="button" class="icon-btn plain" data-close="modalClosingNota" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
-      <pre id="notaTextPre" class="nota-pre"></pre>
+      <pre id="notaTextPre" class="nota-pre">=== GOSENA ===
+Tgl   : 2026-12-28 09:46
+Nama  : Ninik
+Bayar : Cash
+Status: Lunas
+------------------------
+* Sedoyoeco - Rp 22.000
+  - Nasi Tempe Kemangi 2
+  (Fee warung Rp 2.000 sdh termasuk)
+------------------------
+Talangan   : Rp 22.000
+Ongkir     : Rp 7.000
+Fee (incl.): Rp 2.000
+TOTAL BAYAR: Rp 29.000
+========================
+Terima kasih!</pre>
       <div id="notaCanvasWrap" class="nota-canvas-wrap hidden">
         <canvas id="notaCanvas" width="540" height="400"></canvas>
       </div>
@@ -1647,6 +1653,7 @@ Toko Maju:
       <button type="button" class="btn btn-soft" style="flex:1;" id="btnMakeNotaPng">Buat PNG</button>
       <button type="button" class="btn btn-ok hidden" style="flex:1;" id="btnSaveNotaPng">Simpan PNG</button>
       <button type="button" class="btn btn-soft hidden" style="flex:1;" id="btnShareNotaPng">Bagikan</button>
+      <button type="button" class="btn btn-soft" style="flex:1;" id="btnLoadOrderFromNota">Muat Order</button>
     </div>
   </div>
 </div>
@@ -1657,8 +1664,8 @@ Toko Maju:
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span>Cek Mutasi TF</span>
-      <button type="button" class="icon-btn" data-close="modalTF" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalTF" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
@@ -1681,8 +1688,8 @@ Toko Maju:
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span>Pindah Item ke Grup</span>
-      <button type="button" class="icon-btn" data-close="modalMoveItem" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalMoveItem" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body" id="moveGroupList"></div>
@@ -1695,8 +1702,8 @@ Toko Maju:
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span>Pilih Preset Pelanggan</span>
-      <button type="button" class="icon-btn" data-close="modalPickPreset" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalPickPreset" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body" id="pickPresetList"></div>
@@ -1709,8 +1716,8 @@ Toko Maju:
     <div class="sheet-handle"></div>
     <div class="modal-head">
       <span id="confirmTitle">Konfirmasi</span>
-      <button type="button" class="icon-btn" data-close="modalConfirm" aria-label="Tutup">
-        <svg class="ico-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button type="button" class="icon-btn plain" data-close="modalConfirm" aria-label="Tutup">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
@@ -1725,7 +1732,7 @@ Toko Maju:
 
 <!-- TOAST -->
 <div id="toast" class="toast hidden">
-  <span id="toastMsg"></span>
+  <span id="toastMsg">Terkirim ke Closing (2 baris).</span>
   <button type="button" id="toastUndoBtn" class="toast-undo hidden">Undo</button>
 </div>
 
@@ -1733,120 +1740,20 @@ Toko Maju:
 (function () {
   'use strict';
 
-  /* Capture clean initial HTML BEFORE init() mutates the DOM */
-  var CLEAN_INITIAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-  /* Embedded PWA assets for direct download in Tab Data */
-  var MANIFEST_JSON = JSON.stringify({
-    name: 'Gosena — Catatan Kurir & Closing',
-    short_name: 'Gosena',
-    description: 'Aplikasi offline-first catatan belanja kurir, ongkir, fee per warung, TF, dan rekap closing 8%.',
-    start_url: './index.html',
-    scope: './',
-    display: 'standalone',
-    orientation: 'portrait',
-    background_color: '#08080C',
-    theme_color: '#08080C',
-    lang: 'id',
-    icons: [
-      {
-        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2308080C'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='%23111117' stroke='%236E66FF' stroke-width='6'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='system-ui,sans-serif' font-size='96' font-weight='800' fill='%23F4F4F7'%3EG%3C/text%3E%3Ccircle cx='144' cy='52' r='10' fill='%236E66FF'/%3E%3C/svg%3E",
-        sizes: '192x192',
-        type: 'image/svg+xml',
-        purpose: 'any maskable'
-      },
-      {
-        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%2308080C'/%3E%3Crect x='36' y='36' width='440' height='440' rx='80' fill='%23111117' stroke='%236E66FF' stroke-width='16'/%3E%3Ctext x='256' y='330' text-anchor='middle' font-family='system-ui,sans-serif' font-size='256' font-weight='800' fill='%23F4F4F7'%3EG%3C/text%3E%3Ccircle cx='384' cy='138' r='26' fill='%236E66FF'/%3E%3C/svg%3E",
-        sizes: '512x512',
-        type: 'image/svg+xml',
-        purpose: 'any maskable'
-      }
-    ]
-  }, null, 2);
-
-  var SW_JS = [
-    "const CACHE_NAME = 'gosena-v8-5-ui-a-1';",
-    "const APP_SHELL = ['./', './index.html', './manifest.json', './sw.js'];",
-    "",
-    "self.addEventListener('install', (event) => {",
-    "  event.waitUntil(",
-    "    caches.open(CACHE_NAME)",
-    "      .then((cache) => cache.addAll(APP_SHELL))",
-    "      .then(() => self.skipWaiting())",
-    "  );",
-    "});",
-    "",
-    "self.addEventListener('activate', (event) => {",
-    "  event.waitUntil(",
-    "    caches.keys()",
-    "      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))",
-    "      .then(() => self.clients.claim())",
-    "  );",
-    "});",
-    "",
-    "self.addEventListener('message', (event) => {",
-    "  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();",
-    "});",
-    "",
-    "self.addEventListener('fetch', (event) => {",
-    "  const req = event.request;",
-    "  if (req.method !== 'GET') return;",
-    "  const url = new URL(req.url);",
-    "  if (url.origin !== self.location.origin) return;",
-    "  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {",
-    "    event.respondWith(",
-    "      fetch(req).then((res) => {",
-    "        if (res && res.ok) {",
-    "          const copy = res.clone();",
-    "          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));",
-    "        }",
-    "        return res;",
-    "      }).catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))",
-    "    );",
-    "    return;",
-    "  }",
-    "  event.respondWith(",
-    "    caches.match(req).then((cached) => {",
-    "      const net = fetch(req).then((res) => {",
-    "        if (res && res.ok) {",
-    "          const copy = res.clone();",
-    "          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));",
-    "        }",
-    "        return res;",
-    "      }).catch(() => cached);",
-    "      return cached || net;",
-    "    })",
-    "  );",
-    "});"
-  ].join('\n');
-
   /* =========================================================
-     SVG ICON HELPER (100% inline monochrome, zero emoji)
-     ========================================================= */
-  function svgIcon(name, size) {
-    var s = size || 16;
-    var paths = {
-      'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
-      'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
-      'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
-      'grip': '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
-      'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-      'sun-bright': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-      'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>',
-      'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
-      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-      'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
-      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
-    };
-    return '<svg class="ico-svg" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || '') + '</svg>';
-  }
-
-  /* =========================================================
-     CONSTANTS & STORAGE
+     CONSTANTS & SVG ICON STRINGS
      ========================================================= */
   var PRIMARY_KEY = 'ngurirGosena_v1';
   var FALLBACK_KEYS = ['ngurirGosena', 'catatanKurir_v1', 'catatanKurir'];
   var ADMIN_RATE = 0.08;
+  var MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  var ICO_GRIP = '<svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>';
+  var ICO_TRASH = '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  var ICO_MOVE = '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+  var ICO_CHECK = '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  var ICO_WARN = '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  var ICO_PLUS = '<svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
 
   var state = null;
   var activeTab = 'order';
@@ -1861,9 +1768,10 @@ Toko Maju:
   var currentNotaText = '';
   var currentNotaTitle = 'nota-gosena';
   var currentNotaData = null;
+  var currentNotaClosingRowId = null;
   var waitingWorker = null;
   var calcExpr = '';
-  var calcLastResult = '';
+  var calcLastResult = '0';
   var dragCtx = null;
 
   /* =========================================================
@@ -1873,16 +1781,43 @@ Toko Maju:
     return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
   }
 
-  function rp(n) {
+  function fmtNum(n) {
     var v = Math.round(Number(n) || 0);
     var neg = v < 0;
     var s = Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return (neg ? '-Rp ' : 'Rp ') + s;
+    return (neg ? '-' : '') + s;
+  }
+
+  function rp(n) {
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0;
+    return (neg ? '-Rp ' : 'Rp ') + fmtNum(Math.abs(v));
+  }
+
+  function fmtK(n) {
+    var v = Math.round(Number(n) || 0);
+    if (Math.abs(v) >= 1000) {
+      var k = v / 1000;
+      if (Math.floor(k) === k) return String(k) + 'k';
+      return k.toFixed(1).replace(/\.0$/, '').replace('.', ',') + 'k';
+    }
+    return String(v);
   }
 
   function todayStr() {
     var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function formatClosingDate(dateStr) {
+    var p = String(dateStr || todayStr()).split('-');
+    if (p.length !== 3) return dateStr || todayStr();
+    var y = parseInt(p[0], 10);
+    var m = parseInt(p[1], 10) - 1;
+    var d = parseInt(p[2], 10);
+    return d + ' ' + (MONTHS_ID[m] || p[1]) + ' ' + y;
   }
 
   function nowTimeStr() {
@@ -1905,16 +1840,8 @@ Toko Maju:
     b.classList.remove('hidden');
   }
 
-  function updateStatusDot() {
-    var dot = document.getElementById('statusDot');
-    if (!dot) return;
-    dot.classList.remove('wake', 'offline');
-    if (!navigator.onLine) dot.classList.add('offline');
-    else if (wakeLockSentinel) dot.classList.add('wake');
-  }
-
   /* =========================================================
-     SAFE RECURSIVE-DESCENT INLINE MATH PARSER (NO eval)
+     SAFE RECURSIVE-DESCENT INLINE MATH PARSER (NO eval!)
      ========================================================= */
   function evalInlineMoney(raw, autoThousands) {
     if (autoThousands === undefined) autoThousands = true;
@@ -2027,7 +1954,7 @@ Toko Maju:
   }
 
   function evalCalcPlain(raw) {
-    var s = String(raw).trim().replace(/[×x]/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
+    var s = String(raw == null ? '' : raw).trim().replace(/[×x]/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\s+/g, '');
     if (!s) return null;
     var i = 0;
     function peek() { return s[i]; }
@@ -2080,7 +2007,7 @@ Toko Maju:
   }
 
   function createEmptyGroup() {
-    return { id: uid('gr'), name: '', priceExpr: '', price: 0, feeExpr: '', fee: 0, items: [createEmptyItem()] };
+    return { id: uid('gr'), name: '', priceExpr: '', price: 0, feeExpr: '', fee: 0, paid: false, items: [createEmptyItem()] };
   }
 
   function createEmptySlot() {
@@ -2115,6 +2042,7 @@ Toko Maju:
     var hasPrice = (Number(g.price) || 0) > 0 || (g.priceExpr || '').trim().length > 0;
     var hasFee = (Number(g.fee) || 0) > 0 || (g.feeExpr || '').trim().length > 0;
     var hasItem = (g.items || []).some(function (it) { return (it.name || '').trim().length > 0; });
+    // paid boolean deliberately does NOT keep an empty group alive
     return !hasName && !hasPrice && !hasFee && !hasItem;
   }
 
@@ -2161,13 +2089,16 @@ Toko Maju:
   }
 
   function calcSlotTotals(sl) {
-    var talangan = 0, totalFee = 0;
+    var talangan = 0;
+    var totalFee = 0;
     (sl.groups || []).forEach(function (g) {
       talangan += Number(g.price) || 0;
       totalFee += Number(g.fee) || 0;
     });
     var ongkir = Number(sl.ongkir) || 0;
-    return { talangan: talangan, fee: totalFee, ongkir: ongkir, total: talangan + ongkir };
+    // Fee is already included in store price / talangan — never double-counted
+    var total = talangan + ongkir;
+    return { talangan: talangan, fee: totalFee, ongkir: ongkir, total: total };
   }
 
   function slotSignature(sl) {
@@ -2214,16 +2145,35 @@ Toko Maju:
   }
 
   /* =========================================================
-     THEME & HEADER STICKY HEIGHT
+     THEME, STATUS DOT & HEADER HEIGHT
      ========================================================= */
+  function updateStatusDot() {
+    var dot = document.getElementById('headerStatusDot');
+    if (!dot) return;
+    dot.classList.remove('wake', 'offline');
+    if (wakeLockSentinel) {
+      dot.classList.add('wake');
+      dot.title = 'Layar dijaga tetap nyala';
+    } else if (!navigator.onLine) {
+      dot.classList.add('offline');
+      dot.title = 'Mode offline';
+    } else {
+      dot.title = 'Siap';
+    }
+  }
+
   function applyTheme(t) {
     var theme = t === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     state.theme = theme;
     var meta = document.getElementById('metaThemeColor');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080C' : '#FFFFFF');
-    var btn = document.getElementById('btnTheme');
-    if (btn) btn.innerHTML = svgIcon(theme === 'dark' ? 'sun-bright' : 'moon', 18);
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B10' : '#FFFFFF');
+    var moon = document.getElementById('icoThemeMoon');
+    var sun = document.getElementById('icoThemeSun');
+    if (moon && sun) {
+      moon.classList.toggle('hidden', theme === 'dark');
+      sun.classList.toggle('hidden', theme !== 'dark');
+    }
     var btnData = document.getElementById('btnToggleThemeData');
     if (btnData) btnData.textContent = theme === 'dark' ? 'Aktif' : 'Nonaktif';
   }
@@ -2245,7 +2195,6 @@ Toko Maju:
     if (toastTimer) clearTimeout(toastTimer);
     if (undoTimer) clearTimeout(undoTimer);
     msgEl.textContent = msg;
-    el.classList.toggle('on-order', activeTab === 'order');
     if (undoFn) {
       undoPayload = undoFn;
       undoBtn.classList.remove('hidden');
@@ -2283,25 +2232,53 @@ Toko Maju:
   }
 
   /* =========================================================
-     RENDER: ORDER TAB
+     RENDER: TAB ORDER
      ========================================================= */
   function renderSlotBar() {
     var bar = document.getElementById('slotBar');
     var html = '';
     state.slots.forEach(function (sl, idx) {
       var label = '#' + (idx + 1) + ((sl.name || '').trim() ? ' · ' + sl.name.trim() : '');
-      html += '<button type="button" class="slot-pill' + (idx === state.activeSlotIdx ? ' active' : '') + '" data-slot-idx="' + idx + '">' + escHtml(label) + '</button>';
+      var nonEmptyGroups = (sl.groups || []).filter(function (g) { return !isGroupEmpty(g); });
+      var dotHtml = '';
+      if (nonEmptyGroups.length > 0) {
+        var anyUnpaid = nonEmptyGroups.some(function (g) { return !g.paid; });
+        dotHtml = '<span class="slot-dot ' + (anyUnpaid ? 'unpaid' : 'paid') + '"></span>';
+      }
+      html += '<button type="button" class="slot-pill' + (idx === state.activeSlotIdx ? ' active' : '') + '" data-slot-idx="' + idx + '">' +
+        dotHtml + '<span>' + escHtml(label) + '</span></button>';
     });
-    html += '<button type="button" class="slot-pill add-slot" id="btnAddSlot">' + svgIcon('plus', 13) + '<span>Slot</span></button>';
+    html += '<button type="button" class="slot-pill add-slot" id="btnAddSlot">' + ICO_PLUS + '<span>Slot</span></button>';
     bar.innerHTML = html;
+
     var btnDel = document.getElementById('btnDeleteSlot');
     if (btnDel) btnDel.classList.toggle('hidden', state.slots.length <= 1);
+  }
+
+  function updateGroupPaySummary() {
+    var sl = getSlot();
+    var el = document.getElementById('groupPaySummary');
+    if (!el) return;
+    var nonEmpty = (sl.groups || []).filter(function (g) { return !isGroupEmpty(g); });
+    if (!nonEmpty.length) {
+      el.classList.add('hidden');
+      return;
+    }
+    var unpaidCount = nonEmpty.filter(function (g) { return !g.paid; }).length;
+    el.classList.remove('hidden', 'unpaid', 'paid');
+    if (unpaidCount > 0) {
+      el.classList.add('unpaid');
+      el.innerHTML = ICO_WARN + '<span>' + unpaidCount + ' grup/warung belum dibayar</span>';
+    } else {
+      el.classList.add('paid');
+      el.innerHTML = ICO_CHECK + '<span>Semua ' + nonEmpty.length + ' grup/warung sudah dibayar</span>';
+    }
   }
 
   function renderInsertBar(idx) {
     return '<div class="insert-group-bar">' +
       '<div class="insert-group-line"></div>' +
-      '<button type="button" class="insert-group-btn" data-insert-idx="' + idx + '">' + svgIcon('plus', 12) + '<span>Grup</span></button>' +
+      '<button type="button" class="insert-group-btn" data-insert-idx="' + idx + '">' + ICO_PLUS + '<span>Grup</span></button>' +
       '<div class="insert-group-line"></div>' +
       '</div>';
   }
@@ -2316,14 +2293,19 @@ Toko Maju:
       html += '<div class="empty-state" style="padding:18px 12px;margin:4px 0;">Belum ada grup/warung. Ketuk <strong>+ Grup</strong> untuk mulai mencatat.</div>';
     } else {
       groups.forEach(function (g, gIdx) {
+        var isPaid = !!g.paid;
         var priceZero = (Number(g.price) || 0) === 0;
         var pricePreview = (g.priceExpr || '').trim() ? '= ' + rp(g.price) : '';
         var feePreview = (Number(g.fee) || 0) > 0 ? 'Fee: ' + rp(g.fee) + ' (termasuk di harga)' : 'Fee opsional (termasuk di harga)';
 
-        html += '<div class="group-card" data-group-id="' + escHtml(g.id) + '">';
+        html += '<div class="group-card ' + (isPaid ? 'is-paid' : 'is-unpaid') + '" data-group-id="' + escHtml(g.id) + '">';
+        html += '<button type="button" class="group-pay-bar ' + (isPaid ? 'paid' : 'unpaid') + '" data-gid="' + escHtml(g.id) + '">' +
+          (isPaid ? (ICO_CHECK + '<span>Sudah dibayar</span>') : (ICO_WARN + '<span>Belum dibayar · Ketuk jika sudah</span>')) +
+          '</button>';
+
         html += '<div class="group-head">' +
           '<input type="text" class="input grp-name-inp" data-gid="' + escHtml(g.id) + '" value="' + escHtml(g.name || '') + '" placeholder="Nama warung / toko">' +
-          '<button type="button" class="row-sec-btn del grp-del-btn" data-gid="' + escHtml(g.id) + '" title="Hapus grup">' + svgIcon('trash-2', 15) + '</button>' +
+          '<button type="button" class="row-sec-btn del grp-del-btn" data-gid="' + escHtml(g.id) + '" title="Hapus grup" aria-label="Hapus grup">' + ICO_TRASH + '</button>' +
           '</div>';
 
         html += '<div class="group-price-grid">' +
@@ -2333,7 +2315,7 @@ Toko Maju:
           '</div>' +
           '<div>' +
             '<label class="tiny-lbl">Fee Warung</label>' +
-            '<input type="text" class="input tabular grp-fee-inp" data-gid="' + escHtml(g.id) + '" inputmode="decimal" value="' + escHtml(g.feeExpr || (g.fee ? String(g.fee) : '')) + '" placeholder="Mis. 2">' +
+            '<input type="text" class="input tabular grp-fee-inp" data-gid="' + escHtml(g.id) + '" inputmode="decimal" value="' + escHtml(g.feeExpr || (g.fee ? String(g.fee) : '')) + '" placeholder="Mis. 2 atau 3000">' +
           '</div>' +
           '</div>';
 
@@ -2347,35 +2329,38 @@ Toko Maju:
           var cls = 'item-inp' + (it.oos ? ' oos' : (it.done ? ' done' : ''));
           html += '<div class="item-row" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '">' +
             '<div class="item-tier-1">' +
-              '<span class="drag-handle item-drag" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Geser item">' + svgIcon('grip', 16) + '</span>' +
+              '<span class="drag-handle item-drag" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Geser item">' + ICO_GRIP + '</span>' +
               '<label class="chk-wrap"><input type="checkbox" class="item-chk" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '"' + (it.done ? ' checked' : '') + '></label>' +
               '<input type="text" class="' + cls + '" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" value="' + escHtml(it.name || '') + '" placeholder="Nama barang...">' +
             '</div>' +
             '<div class="item-tier-2">' +
-              '<button type="button" class="habis-btn' + (it.oos ? ' on' : '') + '" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '">' + (it.oos ? 'Habis' : 'Habis') + '</button>' +
-              '<button type="button" class="row-sec-btn item-move-btn" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Pindah grup">' + svgIcon('arrow-left-right', 14) + '</button>' +
-              '<button type="button" class="row-sec-btn del item-del-btn" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Hapus item">' + svgIcon('trash-2', 14) + '</button>' +
+              '<button type="button" class="habis-btn' + (it.oos ? ' on' : '') + '" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '">' + (it.oos ? 'Habis' : 'Habis?') + '</button>' +
+              '<button type="button" class="row-sec-btn item-move-btn" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Pindah grup" aria-label="Pindah grup">' + ICO_MOVE + '</button>' +
+              '<button type="button" class="row-sec-btn del item-del-btn" data-gid="' + escHtml(g.id) + '" data-iid="' + escHtml(it.id) + '" title="Hapus item" aria-label="Hapus item">' + ICO_TRASH + '</button>' +
             '</div>' +
           '</div>';
         });
         html += '</div>';
 
-        html += '<button type="button" class="btn btn-soft btn-sm btn-block add-item-btn" data-gid="' + escHtml(g.id) + '">' + svgIcon('plus', 13) + '<span>Item</span></button>';
+        html += '<button type="button" class="btn btn-soft btn-sm btn-block add-item-btn" data-gid="' + escHtml(g.id) + '">' + ICO_PLUS + '<span>Item</span></button>';
         html += '</div>';
         html += renderInsertBar(gIdx + 1);
       });
     }
 
     wrap.innerHTML = html;
+    updateGroupPaySummary();
+    renderSlotBar();
   }
 
   function updateOrderTotalsUI() {
     var sl = getSlot();
     var t = calcSlotTotals(sl);
+    var profit = t.ongkir + t.fee;
     document.getElementById('slotTotal').textContent = rp(t.total);
-    var sub = 'Talangan ' + rp(t.talangan) + ' + Ongkir ' + rp(t.ongkir);
-    if (t.fee > 0) sub += ' (Fee ' + rp(t.fee) + ' incl.)';
-    document.getElementById('slotTotalSub').textContent = sub;
+    document.getElementById('slotProfitLine').textContent =
+      'Untung: ' + rp(profit) + ' (Ongkir ' + rp(t.ongkir) + ' + Fee ' + rp(t.fee) + ')';
+    document.getElementById('slotTalanganLine').textContent = 'Talangan: ' + rp(t.talangan);
     document.getElementById('lblOngkirRead').textContent = rp(t.ongkir);
 
     var cashRow = document.getElementById('cashChangeRow');
@@ -2402,7 +2387,6 @@ Toko Maju:
 
   function renderOrderTab() {
     var sl = getSlot();
-    renderSlotBar();
     document.getElementById('inpCustName').value = sl.name || '';
     document.getElementById('inpCustWa').value = sl.wa || '';
     document.getElementById('btnPayCash').classList.toggle('active', sl.payMethod !== 'tf');
@@ -2415,17 +2399,29 @@ Toko Maju:
   }
 
   /* =========================================================
-     RENDER: CLOSING TAB
+     RENDER: TAB CLOSING
      ========================================================= */
   function calcClosingStats() {
-    var gross = 0, tfTotal = 0, tfTalangan = 0, tfOngkir = 0, tfCount = 0;
-    var countBelum = 0, countTF = 0, countLunas = 0, countFee = 0, totalFeeSum = 0;
+    var gross = 0;
+    var ongkirSum = 0;
+    var tfTotal = 0;
+    var tfTalangan = 0;
+    var tfOngkir = 0;
+    var tfCount = 0;
+    var countBelum = 0;
+    var countTF = 0;
+    var countLunas = 0;
+    var countFee = 0;
+    var totalFeeSum = 0;
 
     state.closing.forEach(function (r) {
-      gross += Number(r.amount) || 0;
+      var amt = Number(r.amount) || 0;
+      gross += amt;
       if (r.type === 'fee') {
         countFee++;
-        totalFeeSum += Number(r.amount) || 0;
+        totalFeeSum += amt;
+      } else {
+        ongkirSum += amt;
       }
       if (r.status === 'belum') countBelum++;
       else countLunas++;
@@ -2434,17 +2430,16 @@ Toko Maju:
         countTF++;
         tfCount++;
         var tal = Number(r.talangan) || 0;
-        var ong = Number(r.amount) || 0;
         tfTalangan += tal;
-        tfOngkir += ong;
-        tfTotal += (tal + ong);
+        tfOngkir += amt;
+        tfTotal += (tal + amt);
       }
     });
 
     var admin = Math.round(gross * ADMIN_RATE);
     var net = gross - admin;
     return {
-      gross: gross, admin: admin, net: net,
+      gross: gross, ongkirSum: ongkirSum, admin: admin, net: net,
       tfTotal: tfTotal, tfTalangan: tfTalangan, tfOngkir: tfOngkir, tfCount: tfCount,
       countAll: state.closing.length, countBelum: countBelum, countTF: countTF,
       countLunas: countLunas, countFee: countFee, totalFeeSum: totalFeeSum
@@ -2495,30 +2490,32 @@ Toko Maju:
 
     listEl.innerHTML = rows.map(function (r) {
       var isFee = r.type === 'fee';
+      var isLunas = r.status !== 'belum';
       var title = isFee
         ? ('Fee · ' + (r.storeName || 'Warung') + (r.customer ? ' · ' + r.customer : ''))
         : (r.customer || 'Pelanggan');
       var subParts = [];
       if (r.time) subParts.push(r.time);
       if (!isFee && (Number(r.talangan) || 0) > 0) subParts.push('Talangan ' + rp(r.talangan));
-      if (!isFee && (Number(r.feeIncluded) || 0) > 0) subParts.push('Fee ' + rp(r.feeIncluded) + ' incl.');
+      if (!isFee && (Number(r.feeIncluded) || 0) > 0) subParts.push('Fee ' + rp(r.feeIncluded) + ' (termasuk)');
 
       var badges = '';
       if (isFee) {
         badges += '<span class="pill pill-warn">Fee</span>';
       } else {
-        badges += '<span class="pill pill-ok">Ongkir</span>';
-        badges += r.payMethod === 'tf' ? '<span class="pill pill-tf">TF</span>' : '<span class="pill">Cash</span>';
+        badges += '<span class="pill">Ongkir</span>';
+        if (r.payMethod === 'tf') badges += '<span class="pill pill-tf">TF</span>';
+        else badges += '<span class="pill">Cash</span>';
       }
-      badges += r.status === 'belum'
-        ? '<span class="pill pill-bad">' + svgIcon('clock', 11) + '<span>Belum</span></span>'
-        : '<span class="pill pill-ok">' + svgIcon('check-circle-2', 11) + '<span>Lunas</span></span>';
+      badges += isLunas
+        ? '<span class="pill pill-ok">Lunas</span>'
+        : '<span class="pill pill-bad">Belum lunas</span>';
 
       var notaBtn = !isFee
-        ? '<button type="button" class="btn btn-soft btn-sm cls-nota-btn" data-rid="' + escHtml(r.id) + '">' + svgIcon('file-text', 13) + '<span>Nota</span></button>'
+        ? '<button type="button" class="btn btn-soft btn-sm cls-nota-btn" data-rid="' + escHtml(r.id) + '">Nota</button>'
         : '';
 
-      return '<div class="cls-row">' +
+      return '<div class="cls-row' + (isLunas ? ' is-lunas' : '') + '">' +
         '<div class="cls-top">' +
           '<div style="min-width:0;flex:1;">' +
             '<div class="cls-title">' + escHtml(title) + '</div>' +
@@ -2530,8 +2527,8 @@ Toko Maju:
           '<div class="cls-badges">' + badges + '</div>' +
           '<div class="cls-actions">' +
             notaBtn +
-            '<button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="' + escHtml(r.id) + '">' + (r.status === 'belum' ? 'Tandai Lunas' : 'Set Belum') + '</button>' +
-            '<button type="button" class="row-sec-btn del cls-del-btn" data-rid="' + escHtml(r.id) + '" title="Hapus">' + svgIcon('trash-2', 14) + '</button>' +
+            '<button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="' + escHtml(r.id) + '">' + (isLunas ? 'Set Belum' : 'Tandai Lunas') + '</button>' +
+            '<button type="button" class="row-sec-btn del cls-del-btn" data-rid="' + escHtml(r.id) + '" title="Hapus" aria-label="Hapus">' + ICO_TRASH + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2539,7 +2536,7 @@ Toko Maju:
   }
 
   /* =========================================================
-     RENDER: DATA TAB
+     RENDER: TAB DATA
      ========================================================= */
   function renderDataTab() {
     var pList = document.getElementById('presetList');
@@ -2554,7 +2551,7 @@ Toko Maju:
           '</div>' +
           '<div style="display:flex;gap:5px;">' +
             '<button type="button" class="btn btn-soft btn-sm preset-apply-btn" data-pid="' + escHtml(p.id) + '">Pakai</button>' +
-            '<button type="button" class="row-sec-btn del preset-del-btn" data-pid="' + escHtml(p.id) + '">' + svgIcon('trash-2', 14) + '</button>' +
+            '<button type="button" class="row-sec-btn del preset-del-btn" data-pid="' + escHtml(p.id) + '" aria-label="Hapus preset">' + ICO_TRASH + '</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -2572,7 +2569,7 @@ Toko Maju:
           '</div>' +
           '<div style="display:flex;gap:5px;">' +
             '<button type="button" class="btn btn-soft btn-sm arch-csv-btn" data-aid="' + escHtml(a.id) + '">CSV</button>' +
-            '<button type="button" class="row-sec-btn del arch-del-btn" data-aid="' + escHtml(a.id) + '">' + svgIcon('trash-2', 14) + '</button>' +
+            '<button type="button" class="row-sec-btn del arch-del-btn" data-aid="' + escHtml(a.id) + '" aria-label="Hapus arsip">' + ICO_TRASH + '</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -2609,6 +2606,7 @@ Toko Maju:
           name: (g.name || '').trim() || 'Warung',
           price: Number(g.price) || 0,
           fee: Number(g.fee) || 0,
+          paid: !!g.paid,
           items: (g.items || []).filter(function (it) { return (it.name || '').trim().length > 0; }).map(function (it) {
             return { name: it.name.trim(), done: !!it.done, oos: !!it.oos };
           })
@@ -2712,14 +2710,14 @@ Toko Maju:
   }
 
   /* =========================================================
-     NOTA TEXT & CANVAS PNG GENERATOR
+     NOTA TEXT, CANVAS PNG & MUAT ORDER
      ========================================================= */
   function formatNotaTextFromSnapshot(nota, statusLabel) {
     var lines = [];
-    lines.push('=== GOSENA v8.5 ===');
-    lines.push('Tgl  : ' + (nota.date || todayStr()) + ' ' + (nota.time || ''));
-    lines.push('Nama : ' + (nota.customer || 'Pelanggan'));
-    lines.push('Bayar: ' + (nota.payMethod === 'tf' ? 'Transfer (TF)' : 'Cash'));
+    lines.push('=== GOSENA ===');
+    lines.push('Tgl   : ' + (nota.date || todayStr()) + ' ' + (nota.time || ''));
+    lines.push('Nama  : ' + (nota.customer || 'Pelanggan'));
+    lines.push('Bayar : ' + (nota.payMethod === 'tf' ? 'Transfer (TF)' : 'Cash'));
     if (statusLabel) lines.push('Status: ' + statusLabel);
     lines.push('------------------------');
     (nota.groups || []).forEach(function (g) {
@@ -2746,32 +2744,35 @@ Toko Maju:
     var tal = Number(row.talangan) || 0;
     var ong = Number(row.amount) || 0;
     var feeInc = Number(row.feeIncluded) || 0;
-    return [
-      '=== GOSENA (NOTA RINGKAS) ===',
-      'Tgl   : ' + (row.date || todayStr()) + ' ' + (row.time || ''),
-      'Nama  : ' + (row.customer || 'Pelanggan'),
-      'Bayar : ' + (row.payMethod === 'tf' ? 'Transfer (TF)' : 'Cash'),
-      'Status: ' + (row.status === 'belum' ? 'Belum lunas' : 'Lunas'),
-      '-----------------------------',
-      'Talangan   : ' + rp(tal),
-      'Ongkir     : ' + rp(ong)
-    ].concat(feeInc > 0 ? ['Fee (incl.): ' + rp(feeInc)] : []).concat([
-      'TOTAL BAYAR: ' + rp(tal + ong),
-      '-----------------------------',
-      '(Rincian item tidak tersimpan',
-      ' pada catatan lama)'
-    ]).join('\n');
+    var lines = [];
+    lines.push('=== GOSENA (NOTA RINGKAS) ===');
+    lines.push('Tgl   : ' + (row.date || todayStr()) + ' ' + (row.time || ''));
+    lines.push('Nama  : ' + (row.customer || 'Pelanggan'));
+    lines.push('Bayar : ' + (row.payMethod === 'tf' ? 'Transfer (TF)' : 'Cash'));
+    lines.push('Status: ' + (row.status === 'belum' ? 'Belum lunas' : 'Lunas'));
+    lines.push('-----------------------------');
+    lines.push('Talangan   : ' + rp(tal));
+    lines.push('Ongkir     : ' + rp(ong));
+    if (feeInc > 0) lines.push('Fee (incl.): ' + rp(feeInc));
+    lines.push('TOTAL BAYAR: ' + rp(tal + ong));
+    lines.push('-----------------------------');
+    lines.push('(Rincian item tidak tersimpan');
+    lines.push(' pada catatan lama)');
+    return lines.join('\n');
   }
 
-  function openNotaModal(title, text, fileSlug) {
+  function openNotaModal(title, text, fileSlug, closingRowId) {
     currentNotaTitle = title || 'Nota Transaksi';
     currentNotaText = text || '';
     currentNotaData = fileSlug || 'nota-gosena';
+    currentNotaClosingRowId = closingRowId || null;
     document.getElementById('notaModalTitle').textContent = currentNotaTitle;
     document.getElementById('notaTextPre').textContent = currentNotaText;
     document.getElementById('notaCanvasWrap').classList.add('hidden');
     document.getElementById('btnSaveNotaPng').classList.add('hidden');
     document.getElementById('btnShareNotaPng').classList.add('hidden');
+    var loadBtn = document.getElementById('btnLoadOrderFromNota');
+    if (loadBtn) loadBtn.classList.toggle('hidden', !currentNotaClosingRowId);
     openModal('modalClosingNota');
   }
 
@@ -2785,10 +2786,10 @@ Toko Maju:
     var ctx = canvas.getContext('2d');
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, width, height);
-    ctx.strokeStyle = '#E4E4EA';
+    ctx.strokeStyle = '#E2E5EC';
     ctx.lineWidth = 2;
     ctx.strokeRect(10, 10, width - 20, height - 20);
-    ctx.fillStyle = '#0C0C10';
+    ctx.fillStyle = '#111318';
     lines.forEach(function (ln, idx) {
       if (ln.indexOf('TOTAL BAYAR') === 0 || ln.indexOf('===') === 0) {
         ctx.font = '700 17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -2799,11 +2800,97 @@ Toko Maju:
     });
     document.getElementById('notaCanvasWrap').classList.remove('hidden');
     document.getElementById('btnSaveNotaPng').classList.remove('hidden');
-    if (navigator.canShare) document.getElementById('btnShareNotaPng').classList.remove('hidden');
+    if (navigator.canShare) {
+      document.getElementById('btnShareNotaPng').classList.remove('hidden');
+    }
+  }
+
+  function loadClosingRowToNewSlot(closingRow) {
+    if (!closingRow) return;
+    var snapshotBefore = JSON.stringify(state);
+    var prevTab = activeTab;
+
+    var newSlot = createEmptySlot();
+    if (closingRow.nota) {
+      var n = closingRow.nota;
+      newSlot.name = n.customer || closingRow.customer || '';
+      newSlot.wa = n.wa || '';
+      newSlot.payMethod = n.payMethod || closingRow.payMethod || 'cash';
+      newSlot.ongkir = Number(n.ongkir) || 0;
+      newSlot.ongkirExpr = newSlot.ongkir ? String(newSlot.ongkir) : '';
+      newSlot.groups = (n.groups || []).map(function (g) {
+        var gItems = (g.items || []).map(function (it) {
+          return { id: uid('it'), name: it.name || '', done: !!it.done, oos: !!it.oos };
+        });
+        if (!gItems.length) gItems.push(createEmptyItem());
+        var pr = Number(g.price) || 0;
+        var fe = Number(g.fee) || 0;
+        return {
+          id: uid('gr'),
+          name: g.name || '',
+          price: pr,
+          priceExpr: pr ? String(pr) : '',
+          fee: fe,
+          feeExpr: fe ? String(fe) : '',
+          paid: true,
+          items: gItems
+        };
+      });
+    } else {
+      newSlot.name = closingRow.customer || '';
+      newSlot.wa = '';
+      newSlot.payMethod = closingRow.payMethod || 'cash';
+      newSlot.ongkir = Number(closingRow.amount) || 0;
+      newSlot.ongkirExpr = newSlot.ongkir ? String(newSlot.ongkir) : '';
+      var tal = Number(closingRow.talangan) || 0;
+      var feeInc = Number(closingRow.feeIncluded) || 0;
+      if (tal > 0 || feeInc > 0) {
+        newSlot.groups = [{
+          id: uid('gr'),
+          name: 'Belanja',
+          price: tal,
+          priceExpr: tal ? String(tal) : '',
+          fee: feeInc,
+          feeExpr: feeInc ? String(feeInc) : '',
+          paid: true,
+          items: [createEmptyItem()]
+        }];
+      }
+    }
+
+    if (closingRow.batchId) {
+      state.closing = state.closing.filter(function (x) {
+        return x.id !== closingRow.id && !(x.type === 'fee' && x.batchId === closingRow.batchId);
+      });
+    } else {
+      state.closing = state.closing.filter(function (x) { return x.id !== closingRow.id; });
+    }
+
+    var sig = slotSignature(newSlot);
+    if (Array.isArray(state.lastSentHashes)) {
+      state.lastSentHashes = state.lastSentHashes.filter(function (h) { return h !== sig; });
+    }
+
+    state.slots.push(newSlot);
+    state.activeSlotIdx = state.slots.length - 1;
+    var slotNum = state.activeSlotIdx + 1;
+
+    closeModal('modalClosingNota');
+    activeTab = 'order';
+    save();
+    renderAll();
+    window.scrollTo(0, 0);
+
+    showToast('Order dimuat ke slot #' + slotNum + '.', function () {
+      state = JSON.parse(snapshotBefore);
+      activeTab = prevTab;
+      save();
+      renderAll();
+    });
   }
 
   /* =========================================================
-     COPY & DOWNLOAD HELPERS
+     COPY HELPERS (EXACT LOCKED SALIN CLOSINGAN FORMAT)
      ========================================================= */
   function copyText(txt, okMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2829,33 +2916,42 @@ Toko Maju:
 
   function buildClosingCopyText() {
     var st = calcClosingStats();
-    var lines = ['Closing Gosena - ' + todayStr(), ''];
+    var lines = ['Closing ' + formatClosingDate(todayStr())];
     state.closing.forEach(function (r, idx) {
-      var label = r.type === 'fee' ? ('Fee ' + (r.storeName || 'Warung')) : 'Ongkir';
-      if (r.status === 'belum') {
-        lines.push((idx + 1) + '. ' + label + ' (' + (r.customer || 'Pelanggan') + ' - Belum lunas) : ' + rp(r.amount));
-      } else {
-        lines.push((idx + 1) + '. ' + label + ' : ' + rp(r.amount));
-      }
+      var label = r.type === 'fee' ? 'Fee ' : 'Ongkir ';
+      lines.push((idx + 1) + '. ' + label + fmtK(r.amount));
     });
-    lines.push('', 'Total      : ' + rp(st.gross), 'Admin 8%   : ' + rp(st.admin), 'Bersih -8% : ' + rp(st.net));
+    lines.push('');
+    lines.push('Ongkir: Rp ' + fmtNum(st.ongkirSum) + ' | Fee: Rp ' + fmtNum(st.totalFeeSum));
+    lines.push('Total: ' + fmtNum(st.gross) + ' - 8%: ' + fmtNum(st.admin) + '.');
     return lines.join('\n');
   }
 
   function buildFullCopyText() {
     var st = calcClosingStats();
     var totalTal = 0;
-    state.closing.forEach(function (r) { if (r.type === 'ongkir') totalTal += Number(r.talangan) || 0; });
-    var lines = ['Rekap Lengkap Gosena - ' + todayStr(), ''];
-    state.closing.forEach(function (r, idx) {
-      var tag = r.type === 'fee' ? ('Fee - ' + (r.storeName || 'Warung')) : ('Ongkir' + (r.payMethod === 'tf' ? ' [TF]' : ' [Cash]'));
-      var stTag = r.status === 'belum' ? ' - BELUM LUNAS' : '';
-      lines.push((idx + 1) + '. ' + (r.customer || 'Pelanggan') + ' - ' + tag + stTag + ' : ' + rp(r.amount));
+    state.closing.forEach(function (r) {
+      if (r.type === 'ongkir') totalTal += Number(r.talangan) || 0;
     });
-    lines.push('', 'Total Talangan : ' + rp(totalTal), 'Total Fee      : ' + rp(st.totalFeeSum), 'Total TF       : ' + rp(st.tfTotal) + ' (Talangan + Ongkir)', 'Total Closing  : ' + rp(st.gross), 'Admin 8%       : ' + rp(st.admin), 'Bersih -8%     : ' + rp(st.net));
+    var lines = ['Rekap Lengkap Gosena — ' + todayStr(), ''];
+    state.closing.forEach(function (r, idx) {
+      var tag = r.type === 'fee' ? ('Fee · ' + (r.storeName || 'Warung')) : ('Ongkir' + (r.payMethod === 'tf' ? ' [TF]' : ' [Cash]'));
+      var stTag = r.status === 'belum' ? ' · BELUM LUNAS' : '';
+      lines.push((idx + 1) + '. ' + (r.customer || 'Pelanggan') + ' — ' + tag + stTag + ' : ' + rp(r.amount));
+    });
+    lines.push('');
+    lines.push('Total Talangan : ' + rp(totalTal));
+    lines.push('Total Fee      : ' + rp(st.totalFeeSum));
+    lines.push('Total TF       : ' + rp(st.tfTotal) + ' (Talangan + Ongkir)');
+    lines.push('Total Closing  : ' + rp(st.gross));
+    lines.push('Admin 8%       : ' + rp(st.admin));
+    lines.push('Bersih -8%     : ' + rp(st.net));
     return lines.join('\n');
   }
 
+  /* =========================================================
+     PWA FILE DOWNLOADS & CSV/JSON
+     ========================================================= */
   function downloadFile(filename, content, mime) {
     var blob = new Blob([content], { type: mime });
     var url = URL.createObjectURL(blob);
@@ -2868,29 +2964,64 @@ Toko Maju:
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  function downloadAppIndex() {
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      fetch('./index.html', { cache: 'no-store' })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error('fetch fail');
-          return res.text();
-        })
-        .then(function (txt) {
-          if (txt && txt.indexOf('<title>Gosena') !== -1) {
-            downloadFile('index.html', txt, 'text/html;charset=utf-8');
-          } else {
-            downloadFile('index.html', CLEAN_INITIAL_HTML, 'text/html;charset=utf-8');
-          }
-          showToast('index.html diunduh.');
-        })
-        .catch(function () {
-          downloadFile('index.html', CLEAN_INITIAL_HTML, 'text/html;charset=utf-8');
-          showToast('index.html diunduh.');
-        });
-    } else {
-      downloadFile('index.html', CLEAN_INITIAL_HTML, 'text/html;charset=utf-8');
-      showToast('index.html diunduh.');
-    }
+  function getManifestContent() {
+    return JSON.stringify({
+      name: 'Gosena',
+      short_name: 'Gosena',
+      description: 'Aplikasi offline-first catatan belanja kurir, ongkir, fee per warung, TF, dan rekap closing.',
+      start_url: './index.html',
+      scope: './',
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#0B0B10',
+      theme_color: '#0B0B10',
+      lang: 'id',
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0B10'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='%2314141C' stroke='%235B53E8' stroke-width='6'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='system-ui,sans-serif' font-size='96' font-weight='800' fill='%23F4F4F8'%3EG%3C/text%3E%3C/svg%3E",
+          sizes: '192x192',
+          type: 'image/svg+xml',
+          purpose: 'any maskable'
+        },
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230B0B10'/%3E%3Crect x='36' y='36' width='440' height='440' rx='80' fill='%2314141C' stroke='%235B53E8' stroke-width='16'/%3E%3Ctext x='256' y='330' text-anchor='middle' font-family='system-ui,sans-serif' font-size='256' font-weight='800' fill='%23F4F4F8'%3EG%3C/text%3E%3C/svg%3E",
+          sizes: '512x512',
+          type: 'image/svg+xml',
+          purpose: 'any maskable'
+        }
+      ]
+    }, null, 2);
+  }
+
+  function getSWContent() {
+    return [
+      "const CACHE_NAME = 'gosena-cache-1';",
+      "const APP_SHELL = ['./', './index.html', './manifest.json', './sw.js'];",
+      "self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(APP_SHELL)).then(() => self.skipWaiting())); });",
+      "self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });",
+      "self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });",
+      "self.addEventListener('fetch', (e) => {",
+      "  const req = e.request; if (req.method !== 'GET') return;",
+      "  const url = new URL(req.url); if (url.origin !== self.location.origin) return;",
+      "  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {",
+      "    e.respondWith(fetch(req).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE_NAME).then((c) => c.put('./index.html', cp)); } return res; }).catch(() => caches.match('./index.html').then((r) => r || caches.match('./'))));",
+      "    return;",
+      "  }",
+      "  e.respondWith(caches.match(req).then((cached) => { const fp = fetch(req).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cp)); } return res; }).catch(() => cached); return cached || fp; }));",
+      "});"
+    ].join('\n');
+  }
+
+  function getCleanIndexHTML() {
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.modal-backdrop, #toast, #error-banner, #updateBanner').forEach(function (el) {
+      el.classList.add('hidden');
+    });
+    ['slotBar', 'groupsWrap', 'closingList', 'closingFilterBar', 'presetList', 'archiveList', 'tfModalList', 'moveGroupList', 'pickPresetList'].forEach(function (id) {
+      var node = clone.querySelector('#' + id);
+      if (node) node.innerHTML = '';
+    });
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
   }
 
   function rowsToCSV(rows) {
@@ -2948,6 +3079,7 @@ Toko Maju:
     clearDragHighlights();
     var el = document.elementFromPoint(e.clientX, e.clientY);
     if (!el) return;
+
     var row = el.closest('.item-row');
     if (row && row !== dragCtx.srcRow) {
       var rect = row.getBoundingClientRect();
@@ -2958,6 +3090,7 @@ Toko Maju:
       dragCtx.before = before;
       return;
     }
+
     var grp = el.closest('.group-card');
     if (grp) {
       grp.classList.add('drop-target');
@@ -3034,7 +3167,7 @@ Toko Maju:
   }
 
   /* =========================================================
-     POCKET CALCULATOR (STANDALONE)
+     STANDALONE POCKET CALCULATOR
      ========================================================= */
   function updateCalcUI() {
     document.getElementById('calcExpr').textContent = calcExpr || '0';
@@ -3059,7 +3192,7 @@ Toko Maju:
       return;
     }
     if (k === 'COPY') {
-      copyText(calcLastResult || '0', 'Hasil disalin: ' + (calcLastResult || '0'));
+      copyText(calcLastResult || '0', 'Hasil kalkulator disalin: ' + (calcLastResult || '0'));
       return;
     }
     calcExpr += k;
@@ -3067,12 +3200,9 @@ Toko Maju:
   }
 
   /* =========================================================
-     EVENTS BINDING
+     EVENT BINDINGS
      ========================================================= */
   function bindEvents() {
-    window.addEventListener('online', updateStatusDot);
-    window.addEventListener('offline', updateStatusDot);
-
     document.querySelectorAll('.nav-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var next = btn.getAttribute('data-tab');
@@ -3098,6 +3228,9 @@ Toko Maju:
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
       save();
     });
+
+    window.addEventListener('online', updateStatusDot);
+    window.addEventListener('offline', updateStatusDot);
 
     document.getElementById('btnApplyUpdate').addEventListener('click', function () {
       if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
@@ -3125,6 +3258,7 @@ Toko Maju:
       }
     });
 
+    // Customer inputs
     document.getElementById('inpCustName').addEventListener('input', function (e) {
       getSlot().name = e.target.value;
       save();
@@ -3152,6 +3286,7 @@ Toko Maju:
       renderOrderTab();
     });
 
+    // Delete Slot
     document.getElementById('btnDeleteSlot').addEventListener('click', function () {
       if (state.slots.length <= 1) return;
       var num = state.activeSlotIdx + 1;
@@ -3165,6 +3300,7 @@ Toko Maju:
       });
     });
 
+    // Pick Preset
     document.getElementById('btnPickPreset').addEventListener('click', function () {
       var body = document.getElementById('pickPresetList');
       if (!state.presets.length) {
@@ -3196,6 +3332,7 @@ Toko Maju:
       showToast('Preset "' + p.name + '" diterapkan.');
     });
 
+    // Ongkir & Cash Paid
     document.getElementById('inpOngkir').addEventListener('input', function (e) {
       var sl = getSlot();
       sl.ongkirExpr = e.target.value;
@@ -3236,11 +3373,24 @@ Toko Maju:
       });
     });
 
+    // Groups delegation
     var gWrap = document.getElementById('groupsWrap');
     gWrap.addEventListener('pointerdown', setupItemDrag);
 
     gWrap.addEventListener('click', function (e) {
       var sl = getSlot();
+
+      var payBar = e.target.closest('.group-pay-bar');
+      if (payBar) {
+        var pg = sl.groups.find(function (g) { return g.id === payBar.getAttribute('data-gid'); });
+        if (pg) {
+          pg.paid = !pg.paid;
+          save();
+          renderGroups();
+        }
+        return;
+      }
+
       var insBtn = e.target.closest('.insert-group-btn');
       if (insBtn) {
         var idx = parseInt(insBtn.getAttribute('data-insert-idx'), 10);
@@ -3310,8 +3460,7 @@ Toko Maju:
         var miid = mvIt.getAttribute('data-iid');
         if (sl.groups.length < 2) { showToast('Tambahkan grup lain dulu untuk memindah item.'); return; }
         moveCtx = { gid: mgid, iid: miid };
-        var body = document.getElementById('moveGroupList');
-        body.innerHTML = sl.groups.filter(function (g) { return g.id !== mgid; }).map(function (g) {
+        document.getElementById('moveGroupList').innerHTML = sl.groups.filter(function (g) { return g.id !== mgid; }).map(function (g) {
           return '<button type="button" class="btn btn-soft btn-block move-dst-btn" data-dst="' + escHtml(g.id) + '" style="margin-bottom:6px;justify-content:flex-start;">' + escHtml((g.name || '').trim() || '(Tanpa Nama)') + '</button>';
         }).join('');
         openModal('modalMoveItem');
@@ -3347,6 +3496,8 @@ Toko Maju:
       if (t.classList.contains('grp-name-inp')) {
         g.name = t.value;
         save();
+        updateGroupPaySummary();
+        renderSlotBar();
       } else if (t.classList.contains('grp-price-inp')) {
         g.priceExpr = t.value;
         var pr = evalInlineMoney(t.value, true);
@@ -3355,6 +3506,8 @@ Toko Maju:
         if (mp) mp.textContent = t.value.trim() ? (pr.ok ? '= ' + rp(g.price) : 'Format tidak valid') : '';
         save();
         updateOrderTotalsUI();
+        updateGroupPaySummary();
+        renderSlotBar();
       } else if (t.classList.contains('grp-fee-inp')) {
         g.feeExpr = t.value;
         var fr = evalInlineMoney(t.value, true);
@@ -3363,9 +3516,11 @@ Toko Maju:
         if (fp) fp.textContent = g.fee > 0 ? 'Fee: ' + rp(g.fee) + ' (termasuk di harga)' : 'Fee opsional (termasuk di harga)';
         save();
         updateOrderTotalsUI();
+        updateGroupPaySummary();
+        renderSlotBar();
       } else if (t.classList.contains('item-inp')) {
         var it = g.items.find(function (x) { return x.id === t.getAttribute('data-iid'); });
-        if (it) { it.name = t.value; save(); }
+        if (it) { it.name = t.value; save(); updateGroupPaySummary(); renderSlotBar(); }
       }
     });
 
@@ -3430,12 +3585,14 @@ Toko Maju:
       closeModal('modalMoveItem');
     });
 
+    // Quick utility buttons
     document.getElementById('btnPasteWA').addEventListener('click', function () {
       document.getElementById('txtPasteWA').value = '';
       openModal('modalWA');
     });
     document.getElementById('btnDoPasteWA').addEventListener('click', function () {
-      var lines = document.getElementById('txtPasteWA').value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var raw = document.getElementById('txtPasteWA').value;
+      var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
       if (!lines.length) { showToast('Teks kosong.'); return; }
       var sl = getSlot();
       var curGrp = null;
@@ -3446,7 +3603,12 @@ Toko Maju:
           curGrp.items = [];
           sl.groups.push(curGrp);
         } else {
-          if (!curGrp) { curGrp = createEmptyGroup(); curGrp.name = 'Belanja'; curGrp.items = []; sl.groups.push(curGrp); }
+          if (!curGrp) {
+            curGrp = createEmptyGroup();
+            curGrp.name = 'Belanja';
+            curGrp.items = [];
+            sl.groups.push(curGrp);
+          }
           var cleaned = ln.replace(/^[-•*0-9.)\s]+/, '').trim();
           if (cleaned) curGrp.items.push({ id: uid('it'), name: cleaned, done: false, oos: false });
         }
@@ -3462,7 +3624,7 @@ Toko Maju:
       var sl = getSlot();
       cleanupEmptyGroups(sl, null);
       var snap = buildNotaSnapshot(sl, todayStr(), nowTimeStr());
-      openNotaModal('Nota Order — ' + snap.customer, formatNotaTextFromSnapshot(snap, ''), 'nota-' + snap.customer.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+      openNotaModal('Nota Order — ' + snap.customer, formatNotaTextFromSnapshot(snap, ''), 'nota-' + snap.customer.toLowerCase().replace(/[^a-z0-9]+/g, '-'), null);
     });
 
     document.getElementById('btnResetSlot').addEventListener('click', function () {
@@ -3474,19 +3636,42 @@ Toko Maju:
       });
     });
 
+    // Send buttons (unpaid group warning + duplicate warning)
     document.getElementById('btnSendSlot').addEventListener('click', function () {
       var sl = getSlot();
       cleanupEmptyGroups(sl, null);
+      var unpaid = (sl.groups || []).filter(function (g) { return !isGroupEmpty(g) && !g.paid; }).length;
       var sig = slotSignature(sl);
-      if (state.lastSentHashes.indexOf(sig) >= 0 && !isSlotEmpty(sl)) {
-        openConfirm('Order Mirip Terdeteksi', 'Order dengan penerima, nominal, dan metode yang sama sudah pernah dikirim hari ini. Tetap kirim lagi?', 'Tetap Kirim', executeSendSlot);
+
+      var proceedDup = function () {
+        if (state.lastSentHashes.indexOf(sig) >= 0 && !isSlotEmpty(sl)) {
+          openConfirm('Order Mirip Terdeteksi', 'Order dengan penerima, nominal, dan metode yang sama sudah pernah dikirim hari ini. Tetap kirim lagi?', 'Tetap Kirim', executeSendSlot);
+        } else {
+          executeSendSlot();
+        }
+      };
+
+      if (unpaid > 0) {
+        openConfirm('Ada Grup Belum Dibayar', unpaid + ' grup/warung di slot ini masih ditandai belum dibayar. Tetap kirim ke Closing?', 'Tetap Kirim', proceedDup);
       } else {
-        executeSendSlot();
+        proceedDup();
       }
     });
-    document.getElementById('btnSendAll').addEventListener('click', executeSendAll);
 
-    // Closing tab
+    document.getElementById('btnSendAll').addEventListener('click', function () {
+      var totalUnpaid = 0;
+      state.slots.forEach(function (sl) {
+        cleanupEmptyGroups(sl, null);
+        totalUnpaid += (sl.groups || []).filter(function (g) { return !isGroupEmpty(g) && !g.paid; }).length;
+      });
+      if (totalUnpaid > 0) {
+        openConfirm('Ada Grup Belum Dibayar', totalUnpaid + ' grup/warung masih ditandai belum dibayar di semua slot. Tetap kirim semua?', 'Tetap Kirim', executeSendAll);
+      } else {
+        executeSendAll();
+      }
+    });
+
+    // Closing tab events
     document.getElementById('closingFilterBar').addEventListener('click', function (e) {
       var chip = e.target.closest('.filter-chip');
       if (!chip) return;
@@ -3501,14 +3686,18 @@ Toko Maju:
         if (!r || r.type !== 'ongkir') return;
         var stLbl = r.status === 'belum' ? 'Belum lunas' : 'Lunas';
         var txt = r.nota ? formatNotaTextFromSnapshot(r.nota, stLbl) : formatLegacyNotaText(r);
-        openNotaModal('Nota — ' + (r.customer || 'Pelanggan'), txt, 'nota-closing-' + (r.customer || 'pelanggan').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+        openNotaModal('Nota — ' + (r.customer || 'Pelanggan'), txt, 'nota-closing-' + (r.customer || 'pelanggan').toLowerCase().replace(/[^a-z0-9]+/g, '-'), r.id);
         return;
       }
 
       var togBtn = e.target.closest('.cls-toggle-btn');
       if (togBtn) {
         var rt = state.closing.find(function (x) { return x.id === togBtn.getAttribute('data-rid'); });
-        if (rt) { rt.status = rt.status === 'belum' ? 'lunas' : 'belum'; save(); renderClosingTab(); }
+        if (rt) {
+          rt.status = rt.status === 'belum' ? 'lunas' : 'belum';
+          save();
+          renderClosingTab();
+        }
         return;
       }
 
@@ -3519,7 +3708,11 @@ Toko Maju:
         state.closing = state.closing.filter(function (x) { return x.id !== rid; });
         save();
         renderClosingTab();
-        showToast('Baris closing dihapus.', function () { state = JSON.parse(before); save(); renderClosingTab(); });
+        showToast('Baris closing dihapus.', function () {
+          state = JSON.parse(before);
+          save();
+          renderClosingTab();
+        });
       }
     });
 
@@ -3532,6 +3725,7 @@ Toko Maju:
       copyText(buildFullCopyText(), 'Rekap lengkap disalin!');
     });
 
+    // Cek Mutasi TF Modal
     document.getElementById('btnOpenTFModal').addEventListener('click', function () {
       var tfRows = state.closing.filter(function (r) { return r.type === 'ongkir' && r.payMethod === 'tf'; });
       var list = document.getElementById('tfModalList');
@@ -3562,7 +3756,7 @@ Toko Maju:
       if (r) { r.tfChecked = chk.checked; save(); }
     });
 
-    // Nota modal
+    // Nota modal actions (including Muat Order)
     document.getElementById('btnCopyNotaText').addEventListener('click', function () {
       copyText(currentNotaText, 'Teks nota disalin!');
     });
@@ -3589,14 +3783,42 @@ Toko Maju:
         }
       }, 'image/png');
     });
+    document.getElementById('btnLoadOrderFromNota').addEventListener('click', function () {
+      if (!currentNotaClosingRowId) return;
+      var row = state.closing.find(function (x) { return x.id === currentNotaClosingRowId; });
+      if (!row) { showToast('Catatan closing tidak ditemukan.'); return; }
+      loadClosingRowToNewSlot(row);
+    });
 
-    // Data tab
+    // Tab Data: PWA File Downloads
+    document.getElementById('btnDlIndex').addEventListener('click', function () {
+      downloadFile('index.html', getCleanIndexHTML(), 'text/html;charset=utf-8');
+      showToast('index.html diunduh.');
+    });
+    document.getElementById('btnDlManifest').addEventListener('click', function () {
+      downloadFile('manifest.json', getManifestContent(), 'application/manifest+json;charset=utf-8');
+      showToast('manifest.json diunduh.');
+    });
+    document.getElementById('btnDlSW').addEventListener('click', function () {
+      downloadFile('sw.js', getSWContent(), 'application/javascript;charset=utf-8');
+      showToast('sw.js diunduh.');
+    });
+
+    // Presets
     document.getElementById('btnSavePreset').addEventListener('click', function () {
       var sl = getSlot();
       var nm = (sl.name || '').trim();
       if (!nm) { showToast('Isi nama pelanggan di Tab Order terlebih dahulu.'); return; }
-      state.presets.push({ id: uid('pr'), name: nm, wa: (sl.wa || '').trim(), payMethod: sl.payMethod || 'cash', ongkir: Number(sl.ongkir) || 0 });
-      save(); renderDataTab(); showToast('Preset "' + nm + '" disimpan.');
+      state.presets.push({
+        id: uid('pr'),
+        name: nm,
+        wa: (sl.wa || '').trim(),
+        payMethod: sl.payMethod || 'cash',
+        ongkir: Number(sl.ongkir) || 0
+      });
+      save();
+      renderDataTab();
+      showToast('Preset "' + nm + '" disimpan.');
     });
     document.getElementById('presetList').addEventListener('click', function (e) {
       var ap = e.target.closest('.preset-apply-btn');
@@ -3606,7 +3828,8 @@ Toko Maju:
           var sl = getSlot();
           sl.name = p.name; sl.wa = p.wa || ''; sl.payMethod = p.payMethod || 'cash';
           sl.ongkir = Number(p.ongkir) || 0; sl.ongkirExpr = sl.ongkir ? String(sl.ongkir) : '';
-          save(); activeTab = 'order'; renderAll(); showToast('Preset "' + p.name + '" dimuat.');
+          save(); activeTab = 'order'; renderAll();
+          showToast('Preset "' + p.name + '" dimuat.');
         }
         return;
       }
@@ -3617,6 +3840,7 @@ Toko Maju:
       }
     });
 
+    // Archives & CSV
     document.getElementById('btnArchiveToday').addEventListener('click', function () {
       if (!state.closing.length) { showToast('Closing hari ini kosong.'); return; }
       var st = calcClosingStats();
@@ -3625,11 +3849,20 @@ Toko Maju:
         delete copy.nota;
         return copy;
       });
-      state.archives.push({ id: uid('ar'), date: todayStr(), count: lightRows.length, gross: st.gross, admin: st.admin, net: st.net, rows: lightRows });
+      state.archives.push({
+        id: uid('ar'),
+        date: todayStr(),
+        count: lightRows.length,
+        gross: st.gross,
+        admin: st.admin,
+        net: st.net,
+        rows: lightRows
+      });
       state.closing = [];
       state.lastSentHashes = [];
-      save(); renderAll();
-      showToast('Closing diarsipkan (snapshot nota dibersihkan).');
+      save();
+      renderAll();
+      showToast('Closing diarsipkan.');
     });
     document.getElementById('btnExportCSV').addEventListener('click', function () {
       if (!state.closing.length) { showToast('Closing hari ini kosong.'); return; }
@@ -3649,17 +3882,7 @@ Toko Maju:
       }
     });
 
-    // PWA direct file downloads (index.html, manifest.json, sw.js)
-    document.getElementById('btnDlIndex').addEventListener('click', downloadAppIndex);
-    document.getElementById('btnDlManifest').addEventListener('click', function () {
-      downloadFile('manifest.json', MANIFEST_JSON, 'application/manifest+json;charset=utf-8');
-      showToast('manifest.json diunduh.');
-    });
-    document.getElementById('btnDlSw').addEventListener('click', function () {
-      downloadFile('sw.js', SW_JS, 'text/javascript;charset=utf-8');
-      showToast('sw.js diunduh.');
-    });
-
+    // JSON Backup/Restore
     document.getElementById('btnExportJSON').addEventListener('click', function () {
       downloadFile('gosena-backup-' + todayStr() + '.json', JSON.stringify(state, null, 2), 'application/json');
     });
@@ -3679,7 +3902,8 @@ Toko Maju:
           }
           state = Object.assign(defaultState(), parsed);
           compactSlots();
-          save(); renderAll();
+          save();
+          renderAll();
           showToast('Backup berhasil dipulihkan.');
         } catch (err) {
           showToast('Gagal membaca file JSON.');
@@ -3689,29 +3913,41 @@ Toko Maju:
       e.target.value = '';
     });
 
+    // Risk Zone
     document.getElementById('btnClearClosing').addEventListener('click', function () {
       openConfirm('Hapus Closing Hari Ini', 'Semua baris closing hari ini yang belum diarsipkan akan dihapus permanen.', 'Hapus Closing', function () {
-        state.closing = []; state.lastSentHashes = [];
-        save(); renderAll(); showToast('Closing hari ini dikosongkan.');
+        state.closing = [];
+        state.lastSentHashes = [];
+        save();
+        renderAll();
+        showToast('Closing hari ini dikosongkan.');
       });
     });
     document.getElementById('btnResetAll').addEventListener('click', function () {
       openConfirm('Reset Semua Data', 'Semua slot, closing, preset, dan arsip akan dihapus permanen.', 'Reset Semua', function () {
-        state = defaultState(); save(); renderAll(); showToast('Seluruh data direset.');
+        state = defaultState();
+        save();
+        renderAll();
+        showToast('Seluruh data direset.');
       });
     });
 
+    // Calculator keys
     document.getElementById('calcGrid').addEventListener('click', function (e) {
       var k = e.target.closest('.calc-key');
       if (k) handleCalcKey(k.getAttribute('data-ck'));
     });
 
+    // Close modals
     document.addEventListener('click', function (e) {
-      var el = e.target.closest('[data-close]');
-      if (!el) return;
-      var target = el.getAttribute('data-close');
-      if (el.classList.contains('modal-backdrop') && e.target !== el) return;
-      closeModal(target);
+      var target = e.target.closest('[data-close]');
+      if (!target) return;
+      var closeId = target.getAttribute('data-close');
+      if (target.classList.contains('modal-backdrop')) {
+        if (e.target === target) closeModal(closeId);
+      } else {
+        closeModal(closeId);
+      }
     });
 
     document.getElementById('btnConfirmOk').addEventListener('click', function () {
@@ -3735,6 +3971,7 @@ Toko Maju:
      ========================================================= */
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
+    if (!location.protocol || !location.protocol.startsWith('http')) return;
     navigator.serviceWorker.register('./sw.js').then(function (reg) {
       if (reg.waiting) {
         waitingWorker = reg.waiting;
@@ -3754,7 +3991,10 @@ Toko Maju:
 
     var refreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!refreshing) { refreshing = true; window.location.reload(); }
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
     });
   }
 
@@ -3773,7 +4013,10 @@ Toko Maju:
       window.addEventListener('resize', syncHeaderHeight);
       if (window.ResizeObserver) {
         var hdrEl = document.querySelector('.app-header');
-        if (hdrEl) new ResizeObserver(syncHeaderHeight).observe(hdrEl);
+        if (hdrEl) {
+          var ro = new ResizeObserver(syncHeaderHeight);
+          ro.observe(hdrEl);
+        }
       }
       registerSW();
     } catch (err) {
@@ -3781,7 +4024,12 @@ Toko Maju:
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
-</script></body></html>
+</script>
+
+</body></html>

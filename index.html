@@ -396,6 +396,26 @@ button {
   border-color: var(--accent);
   color: #fff;
 }
+.slot-pill.slot-unpaid {
+  background: var(--unpaid-bg);
+  border-color: var(--unpaid-border);
+  color: var(--unpaid-text);
+}
+.slot-pill.slot-unpaid.active {
+  background: var(--unpaid);
+  border-color: var(--unpaid);
+  color: #fff;
+}
+.slot-pill.slot-paid {
+  background: var(--paid-bg);
+  border-color: var(--paid-border);
+  color: var(--paid-text);
+}
+.slot-pill.slot-paid.active {
+  background: var(--paid);
+  border-color: var(--paid);
+  color: #fff;
+}
 .slot-pill-btn {
   min-height: 34px;
   padding: 4px 11px;
@@ -1090,8 +1110,8 @@ button {
         <div class="order-row-2">
           <button type="button" class="btn btn-soft btn-sm btn-wa" id="btnOpenPasteWA">Tempel WA</button>
           <div class="seg-row">
-            <button type="button" class="seg-btn active" id="btnPayCash">Cash</button>
-            <button type="button" class="seg-btn" id="btnPayTF">TF</button>
+            <button type="button" class="seg-btn" id="btnPayCash">Cash</button>
+            <button type="button" class="seg-btn active" id="btnPayTF">TF</button>
           </div>
           <button type="button" class="btn btn-soft btn-sm btn-bayar" id="btnOpenCashCalc">Bayar</button>
         </div>
@@ -1103,14 +1123,14 @@ button {
   <!-- [HTML-03] TAB CLOSING -->
   <section id="tabClosing" class="hidden">
     <div class="stat-grid">
-      <div class="stat-box"><div class="stat-lbl">Total Order</div><div class="stat-val" id="stOrderCount">2</div></div>
-      <div class="stat-box"><div class="stat-lbl">Total Ongkir</div><div class="stat-val" id="stOngkir">Rp 10.000</div></div>
-      <div class="stat-box"><div class="stat-lbl">Total Fee</div><div class="stat-val" id="stFee">Rp 3.000</div></div>
-      <div class="stat-box"><div class="stat-lbl">Total Kotor (Ongkir + Fee)</div><div class="stat-val" id="stGross">Rp 13.000</div></div>
-      <div class="stat-box"><div class="stat-lbl">Potongan Admin 8%</div><div class="stat-val" id="stAdmin" style="color:var(--warn-text);">Rp 1.040</div></div>
-      <div class="stat-box paid"><div class="stat-lbl">Bersih</div><div class="stat-val" id="stNet">Rp 11.960</div></div>
+      <div class="stat-box"><div class="stat-lbl">Total Order</div><div class="stat-val" id="stOrderCount">0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Total Ongkir</div><div class="stat-val" id="stOngkir">Rp 0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Total Fee</div><div class="stat-val" id="stFee">Rp 0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Total Kotor (Ongkir + Fee)</div><div class="stat-val" id="stGross">Rp 0</div></div>
+      <div class="stat-box"><div class="stat-lbl">Potongan Admin 8%</div><div class="stat-val" id="stAdmin" style="color:var(--warn-text);">Rp 0</div></div>
+      <div class="stat-box paid"><div class="stat-lbl">Bersih</div><div class="stat-val" id="stNet">Rp 0</div></div>
       <div class="stat-box tf"><div class="stat-lbl">Total TF</div><div class="stat-val" id="stTotalTF">Rp 0</div></div>
-      <div class="stat-box paid"><div class="stat-lbl">Total Cash</div><div class="stat-val" id="stTotalCash">Rp 192.000</div></div>
+      <div class="stat-box paid"><div class="stat-lbl">Total Cash</div><div class="stat-val" id="stTotalCash">Rp 0</div></div>
     </div>
     <div class="card">
       <div class="card-title">
@@ -1118,18 +1138,17 @@ button {
         <span class="badge" id="closingDateBadge">29 Des 2026</span>
       </div>
       <pre id="salinClosingPre" class="mono-box">Closing 29 Des 2026
-1. Ongkir 10k | Fee 3k
-2. Ongkir 0
+(Belum ada Ongkir / Fee)
 
-Ongkir: Rp 10.000 | Fee: Rp 3.000
-Total: 13.000 - 8%: 1.040.</pre>
+Ongkir: Rp 0 | Fee: Rp 0
+Total: 0 - 8%: 0.</pre>
       <div class="grid-2">
         <button type="button" class="btn btn-primary" id="btnCopyClosing">Salin Closing</button>
         <button type="button" class="btn btn-warn" id="btnTutupBuku">Tutup Buku</button>
       </div>
     </div>
-    <div class="filter-chips" id="closingFilterBar"><button type="button" class="filter-chip active" data-cf="semua">Semua (2)</button><button type="button" class="filter-chip" data-cf="belum">Belum (0)</button><button type="button" class="filter-chip" data-cf="tf">TF (0)</button><button type="button" class="filter-chip" data-cf="lunas">Lunas (2)</button><button type="button" class="filter-chip" data-cf="fee">Fee (2)</button></div>
-    <div id="closingList"><div class="cls-card"><div class="cls-card-head"><div><div class="cls-name">Adelia</div><div class="cls-time">19:40 · Talangan Rp 113.000</div></div><div class="cls-amt">Rp 10.000</div></div><div class="cls-foot"><div class="cls-badges"><span class="badge">Ongkir</span><span class="badge badge-cash">Cash</span><span class="badge badge-paid">Lunas</span></div><div class="cls-actions"><button type="button" class="btn btn-soft btn-sm cls-nota-btn" data-rid="cl_my8p27qq_6796k">Nota</button><button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="cl_my8p27qq_6796k">Set Belum</button></div></div></div><div class="cls-card is-fee"><div class="cls-card-head"><div><div class="cls-name">Fee · KONCOE DINO MU · Adelia</div><div class="cls-time">19:40</div></div><div class="cls-amt">Rp 2.000</div></div><div class="cls-foot"><div class="cls-badges"><span class="badge badge-fee">Fee</span><span class="badge badge-paid">Lunas</span></div><div class="cls-actions"><button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="cl_my8p27qq_cy7dg">Set Belum</button></div></div></div><div class="cls-card is-fee"><div class="cls-card-head"><div><div class="cls-name">Fee · KOSARASA · Adelia</div><div class="cls-time">19:40</div></div><div class="cls-amt">Rp 1.000</div></div><div class="cls-foot"><div class="cls-badges"><span class="badge badge-fee">Fee</span><span class="badge badge-paid">Lunas</span></div><div class="cls-actions"><button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="cl_my8p27qq_agx7i">Set Belum</button></div></div></div><div class="cls-card"><div class="cls-card-head"><div><div class="cls-name">Ambatukam</div><div class="cls-time">19:41 · Talangan Rp 69.000</div></div><div class="cls-amt">Rp 0</div></div><div class="cls-foot"><div class="cls-badges"><span class="badge">Ongkir</span><span class="badge badge-cash">Cash</span><span class="badge badge-paid">Lunas</span></div><div class="cls-actions"><button type="button" class="btn btn-soft btn-sm cls-nota-btn" data-rid="cl_my8p3vnn_3brwr">Nota</button><button type="button" class="btn btn-soft btn-sm cls-toggle-btn" data-rid="cl_my8p3vnn_3brwr">Set Belum</button></div></div></div></div>
+    <div class="filter-chips" id="closingFilterBar"><button type="button" class="filter-chip" data-cf="semua">Semua (0)</button><button type="button" class="filter-chip" data-cf="belum">Belum (0)</button><button type="button" class="filter-chip" data-cf="tf">TF (0)</button><button type="button" class="filter-chip active" data-cf="lunas">Lunas (0)</button><button type="button" class="filter-chip" data-cf="fee">Fee (0)</button></div>
+    <div id="closingList"><div class="empty-box">Belum ada order pada filter ini.</div></div>
   </section>
 
   <!-- [HTML-04] TAB DATA -->
@@ -1212,36 +1231,27 @@ Total: 13.000 - 8%: 1.040.</pre>
 <div id="modalNota" class="modal-overlay" data-close="modalNota">
   <div class="modal-sheet">
     <div class="modal-head">
-      <span id="notaModalTitle">Nota — Adelia</span>
+      <span id="notaModalTitle">Nota — Order 1</span>
       <button type="button" class="icon-btn plain" data-close="modalNota" aria-label="Tutup">×</button>
     </div>
     <div class="modal-body">
       <pre id="notaPaper" class="nota-paper">=== GOSENA ===
-Tgl    : 2026-12-29 19:40
-Nama   : Adelia
-Bayar  : Cash
+Tgl    : 2026-12-29 20:28
+Nama   : Order 1
+Bayar  : Transfer (TF)
 Status : Lunas
 --------------------
-* KONCOE DINO MU - Rp 17.000
-  - bulgogi chicken rice 1 [OK]
-  - Item 3 [OK]
-* KOSARASA - Rp 14.000
-  - orangecano [OK]
-  - dessert cheesecake blueberry [OK]
-* HONEY - Rp 15.000
-  - kresek bawang bening uk 25 1 ikat [OK]
-  - ⁠lilin ulir 5 [OK]
-* KEVIN - Rp 29.000
-  - keju quick melt 1 [OK]
-  - keju spready 2 [OK]
-  - sosis merah 1 pax geboy 500gr [OK]
-  - ⁠daging slice 1 pax low fat biasanya harga 75 [OK]
-* SUTIANI - Rp 38.000
-  - ⁠ayam dada 1 kg (utuh ga usah di potong’) [OK]
+* SEDOYOECO - Rp 25.000
+  - nasi tempe penyet telurdadar 1 porsi ( gapake tomat) [OK]
+  - krupuk kecil 1 [OK]
+* VIRGIN - Rp 20.000
+  - lemineral kecil 1 [OK]
+* CILOK13 - Rp 10.000
+  - cilok k13 = 10 ribu [OK]
 --------------------
-Talangan   : Rp 113.000
+Talangan   : Rp 55.000
 Ongkir     : Rp 10.000
-TOTAL BAYAR: Rp 123.000
+TOTAL BAYAR: Rp 65.000
 ====================
 Terima kasih!</pre>
       <div id="notaCanvasWrap" class="nota-canvas-wrap hidden">
@@ -1252,7 +1262,7 @@ Terima kasih!</pre>
       <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="btnNotaCopy">Salin Teks</button>
       <button type="button" class="btn btn-paid btn-sm" style="flex:1;" id="btnNotaWA">Kirim WA</button>
       <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnNotaPng">Unduh PNG</button>
-      <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnNotaTogglePay">Ubah ke TF</button>
+      <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnNotaTogglePay">Ubah ke Cash</button>
       <button type="button" class="btn btn-soft btn-sm" style="flex:1;" id="btnNotaLoadOrder">Muat Order</button>
       <button type="button" class="btn btn-danger btn-sm" style="flex:1;" id="btnNotaDelete">Hapus</button>
     </div>
@@ -1304,7 +1314,7 @@ Terima kasih!</pre>
     </div>
     <div class="modal-body">
       <div class="lbl">Total Tagihan</div>
-      <div class="summary-total-val tabular" id="cashModalTotal" style="margin-bottom:10px;">Rp 0</div>
+      <div class="summary-total-val tabular" id="cashModalTotal" style="margin-bottom:10px;">Rp 65.000</div>
       <label class="lbl" for="inpCashPaid">Uang Dibayar</label>
       <input type="text" id="inpCashPaid" class="input tabular" inputmode="decimal" placeholder="Mis. 50 atau 100000">
       <div style="display:flex;gap:6px;margin-top:8px;">
@@ -1313,8 +1323,8 @@ Terima kasih!</pre>
         <button type="button" class="btn btn-soft btn-sm" style="flex:1;" data-cash="exact">Pas</button>
       </div>
       <div class="card" style="margin-top:12px;margin-bottom:0;text-align:center;">
-        <div class="lbl" id="cashChangeLbl">Kembalian</div>
-        <div class="summary-total-val tabular" id="cashChangeVal">Rp 0</div>
+        <div class="lbl" id="cashChangeLbl">Kurang</div>
+        <div class="summary-total-val tabular" id="cashChangeVal" style="color: var(--unpaid-text);">Rp 15.000</div>
       </div>
     </div>
   </div>
@@ -1345,28 +1355,28 @@ Terima kasih!</pre>
       <span>Pindah Item ke Grup</span>
       <button type="button" class="icon-btn plain" data-close="modalMoveItem" aria-label="Tutup">×</button>
     </div>
-    <div class="modal-body" id="moveGroupList"><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8ozikq_v62ua" style="margin-bottom:6px;justify-content:flex-start;">KONCOE DINO MU</button><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8ozikr_kyrbe" style="margin-bottom:6px;justify-content:flex-start;">HONEY</button><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8ozikr_brdlz" style="margin-bottom:6px;justify-content:flex-start;">KEVIN</button><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8ozikr_gz8no" style="margin-bottom:6px;justify-content:flex-start;">SUTIANI</button><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8ozikr_eoigk" style="margin-bottom:6px;justify-content:flex-start;">Belanja</button><button type="button" class="btn btn-primary btn-block mv-dst-btn" data-dst="__NEW__">+ Grup Baru</button></div>
+    <div class="modal-body" id="moveGroupList"><button type="button" class="btn btn-soft btn-block mv-dst-btn" data-dst="gr_my8qro89_s9jxp" style="margin-bottom:6px;justify-content:flex-start;">Warung 2</button><button type="button" class="btn btn-primary btn-block mv-dst-btn" data-dst="__NEW__">+ Grup Baru</button></div>
   </div>
 </div>
 
 <div id="modalConfirm" class="modal-overlay" data-close="modalConfirm">
   <div class="modal-sheet">
     <div class="modal-head">
-      <span id="confirmTitle">Tutup Buku</span>
+      <span id="confirmTitle">Hapus Slot #2</span>
       <button type="button" class="icon-btn plain" data-close="modalConfirm" aria-label="Tutup">×</button>
     </div>
     <div class="modal-body">
-      <p id="confirmMsg" style="margin:0;color:var(--text-2);font-size:1rem;">Arsipkan seluruh closing hari ini dan kosongkan daftar?</p>
+      <p id="confirmMsg" style="margin:0;color:var(--text-2);font-size:1rem;">Slot ini berisi data. Tetap hapus?</p>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-soft" style="flex:1;" data-close="modalConfirm">Batal</button>
-      <button type="button" class="btn btn-danger" style="flex:1;" id="btnConfirmOk">Tutup Buku</button>
+      <button type="button" class="btn btn-danger" style="flex:1;" id="btnConfirmOk">Hapus</button>
     </div>
   </div>
 </div>
 
 <div class="toast-wrap">
-  <div class="toast-msg" id="toastMsg">Terkirim ke Closing.</div>
+  <div class="toast-msg" id="toastMsg">Slot dihapus.</div>
 </div>
 
 <script>
@@ -1656,14 +1666,24 @@ Terima kasih!</pre>
   }
 
   // [JS-04] RENDER ORDER, SLOTS & GROUPS
+  function getUnpaidGroups(sl) {
+    return (sl.groups || []).filter(function (g) {
+      return (Number(g.price) || 0) <= 0;
+    });
+  }
   function renderSlotBar() {
     var bar = document.getElementById('slotBar');
     if (!bar) return;
     var showDel = state.slots.length > 1;
     bar.innerHTML = state.slots.map(function (sl, idx) {
       var label = '#' + (idx + 1) + ' ' + ((sl.name || '').trim() || 'Pelanggan');
-      var hasUnpaid = (sl.groups || []).some(function (g) { return !isGroupEmpty(g) && (Number(g.price) || 0) <= 0; });
-      return '<div class="slot-pill' + (idx === state.activeSlotIdx ? ' active' : '') + '">' +
+      var hasGroups = (sl.groups || []).length > 0;
+      var hasUnpaid = hasGroups && getUnpaidGroups(sl).length > 0;
+      var pillCls = 'slot-pill' + (idx === state.activeSlotIdx ? ' active' : '');
+      if (hasGroups) {
+        pillCls += hasUnpaid ? ' slot-unpaid' : ' slot-paid';
+      }
+      return '<div class="' + pillCls + '">' +
         '<button type="button" class="slot-pill-btn" data-slot-idx="' + idx + '">' +
           '<span class="slot-dot' + (hasUnpaid ? ' unpaid' : '') + '"></span>' +
           '<span id="slotLbl_' + idx + '">' + escHtml(label) + '</span>' +
@@ -2327,95 +2347,44 @@ Terima kasih!</pre>
     on('btnSendClosing', 'click', function () {
       var sl = getSlot();
       if (isSlotEmpty(sl)) { showToast('Slot masih kosong.'); return; }
+      var unpaid = getUnpaidGroups(sl);
+      if (unpaid.length > 0) {
+        var names = unpaid.map(function (g) { return (g.name || '').trim() || 'Grup Tanpa Nama'; }).join(', ');
+        showToast('Belum bisa kirim! Ada grup belum dibayar: ' + names);
+        return;
+      }
       pushSlotToClosing(sl); state.slots[state.activeSlotIdx] = createEmptySlot();
       saveState(); renderAll(); showToast('Terkirim ke Closing.');
     });
     on('btnSendAll', 'click', function () {
-      var cnt = 0;
-      state.slots.forEach(function (sl) { if (!isSlotEmpty(sl)) { pushSlotToClosing(sl); cnt++; } });
-      if (!cnt) { showToast('Semua slot masih kosong.'); return; }
-      state.slots = [createEmptySlot()]; state.activeSlotIdx = 0;
-      saveState(); renderAll(); showToast(cnt + ' slot dikirim ke Closing.');
-    });
-
-    on('btnOpenPasteWA', 'click', function () {
-      var tp = document.getElementById('txtPasteWA');
-      if (tp) tp.value = '';
-      openModal('modalPasteWA');
-    });
-    on('btnDoPasteWA', 'click', function () {
-      var tp = document.getElementById('txtPasteWA');
-      var lines = (tp ? tp.value : '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-      if (!lines.length) { showToast('Teks kosong.'); return; }
-      var sl = getSlot(), cur = null;
-      lines.forEach(function (ln) {
-        if (/:$/.test(ln) || /^(warung|toko|depot|rm|kedai)\b/i.test(ln)) {
-          cur = createEmptyGroup(ln.replace(/:$/, '').trim()); cur.items = []; sl.groups.push(cur);
+      var sentCount = 0;
+      var skippedLabels = [];
+      var remaining = [];
+      var hasAnyNonEmpty = false;
+      state.slots.forEach(function (sl, idx) {
+        if (isSlotEmpty(sl)) return;
+        hasAnyNonEmpty = true;
+        var unpaid = getUnpaidGroups(sl);
+        if (unpaid.length > 0) {
+          remaining.push(sl);
+          skippedLabels.push('#' + (idx + 1) + ' ' + ((sl.name || '').trim() || 'Pelanggan'));
         } else {
-          if (!cur) { cur = createEmptyGroup('Belanja'); cur.items = []; sl.groups.push(cur); }
-          var cl = ln.replace(/^[-•*0-9.)\s]+/, '').trim();
-          if (cl) cur.items.push({ id: uid('it'), name: cl, done: false, oos: false });
+          pushSlotToClosing(sl);
+          sentCount++;
         }
       });
-      sl.groups.forEach(function (g) { if (!g.items.length) g.items.push(createEmptyItem()); });
-      saveState(); closeModal('modalPasteWA'); renderGroups(); showToast('Pesanan WA ditambahkan.');
-    });
-
-    function updateCashCalc() {
-      var total = calcSlotTotals(getSlot()).total;
-      var cp = document.getElementById('inpCashPaid');
-      var paid = evalKMath(cp ? cp.value : '');
-      var mt = document.getElementById('cashModalTotal');
-      var cl = document.getElementById('cashChangeLbl');
-      var cv = document.getElementById('cashChangeVal');
-      if (mt) mt.textContent = rp(total);
-      var diff = paid - total;
-      if (cl) cl.textContent = paid > 0 ? (diff >= 0 ? 'Kembalian' : 'Kurang') : 'Kembalian';
-      if (cv) cv.textContent = paid > 0 ? rp(Math.abs(diff)) : 'Rp 0';
-    }
-    on('btnOpenCashCalc', 'click', function () {
-      var cp = document.getElementById('inpCashPaid');
-      if (cp) cp.value = '';
-      updateCashCalc(); openModal('modalCashCalc');
-    });
-    on('inpCashPaid', 'input', updateCashCalc);
-    document.querySelectorAll('[data-cash]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-cash');
-        var cp = document.getElementById('inpCashPaid');
-        if (cp) cp.value = v === 'exact' ? String(calcSlotTotals(getSlot()).total) : v;
-        updateCashCalc();
-      });
-    });
-
-    on('btnCopyClosing', 'click', function () { copyText(buildSalinClosingText(), 'Closing disalin!'); });
-    on('btnTutupBuku', 'click', function () {
-      if (!state.closing.length) { showToast('Closing hari ini kosong.'); return; }
-      openConfirm('Tutup Buku', 'Arsipkan seluruh closing hari ini dan kosongkan daftar?', 'Tutup Buku', function () {
-        var st = calcClosingStats();
-        state.archives.push({ id: uid('ar'), date: todayStr(), count: state.closing.length, net: st.net, rows: state.closing.slice() });
-        state.closing = []; saveState(); renderAll(); showToast('Tutup buku selesai.');
-      });
-    });
-    on('closingFilterBar', 'click', function (e) {
-      var c = e.target.closest('[data-cf]'); if (!c) return;
-      closingFilter = c.getAttribute('data-cf'); renderClosingTab();
-    });
-    on('closingList', 'click', function (e) {
-      var nb = e.target.closest('.cls-nota-btn');
-      if (nb) {
-        var r = state.closing.find(function (x) { return x.id === nb.getAttribute('data-rid'); }); if (!r) return;
-        var stLbl = r.status === 'belum' ? 'Belum lunas' : 'Lunas';
-        var txt = r.nota ? formatNotaText(r.nota, stLbl) : formatNotaText({ date: r.date, time: r.time, customer: r.customer, payMethod: r.payMethod, groups: [], talangan: r.talangan || 0, ongkir: r.amount || 0, total: (r.talangan || 0) + (r.amount || 0) }, stLbl);
-        openNotaModal('Nota — ' + (r.customer || 'Pelanggan'), txt, r.id); return;
+      if (!hasAnyNonEmpty) { showToast('Semua slot masih kosong.'); return; }
+      if (sentCount === 0) {
+        showToast('Tidak ada slot terkirim. Belum dibayar: ' + skippedLabels.join(', '));
+        return;
       }
-      var tb = e.target.closest('.cls-toggle-btn');
-      if (tb) {
-        var rt = state.closing.find(function (x) { return x.id === tb.getAttribute('data-rid'); }); if (!rt) return;
-        var ns = rt.status === 'belum' ? 'lunas' : 'belum';
-        if (rt.batchId) state.closing.forEach(function (x) { if (x.batchId === rt.batchId) x.status = ns; });
-        else rt.status = ns;
-        saveState(); renderClosingTab(); showToast('Status diubah ke ' + (ns === 'lunas' ? 'Lunas' : 'Belum lunas'));
+      state.slots = remaining.length ? remaining : [createEmptySlot()];
+      state.activeSlotIdx = 0;
+      saveState(); renderAll();
+      if (skippedLabels.length > 0) {
+        showToast(sentCount + ' slot terkirim. Dilewati (belum bayar): ' + skippedLabels.join(', '));
+      } else {
+        showToast(sentCount + ' slot dikirim ke Closing.');
       }
     });
 
@@ -2469,6 +2438,143 @@ Terima kasih!</pre>
       if (ce) ce.textContent = calcExpr || '0';
       if (cr) cr.textContent = calcLastResult || '0';
       openModal('modalCalc');
+    });
+    on('btnOpenPasteWA', 'click', function () {
+      var ta = document.getElementById('txtPasteWA');
+      if (ta) ta.value = '';
+      openModal('modalPasteWA');
+    });
+    on('btnDoPasteWA', 'click', function () {
+      var ta = document.getElementById('txtPasteWA');
+      var raw = ta ? ta.value : '';
+      var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+      if (!lines.length) { showToast('Teks WA masih kosong.'); return; }
+      var sl = getSlot();
+      var currentGroup = null;
+      var addedGroups = 0, addedItems = 0;
+      lines.forEach(function (ln) {
+        var isHeader = /:$/.test(ln) || /^(warung|toko|kedai|depot|rumah makan|rm|resto|cafe|kios|mart|agen|apotek|bakery)\b/i.test(ln);
+        var clean = ln.replace(/^[-•*▪▫\d.)]+\s*/, '').trim();
+        if (!clean) return;
+        if (isHeader) {
+          var gName = clean.replace(/:+$/, '').trim();
+          currentGroup = createEmptyGroup(gName || ('Grup #' + (sl.groups.length + 1)));
+          currentGroup.items = [];
+          sl.groups.push(currentGroup);
+          addedGroups++;
+        } else {
+          if (!currentGroup) {
+            currentGroup = createEmptyGroup('Grup #' + (sl.groups.length + 1));
+            currentGroup.items = [];
+            sl.groups.push(currentGroup);
+            addedGroups++;
+          }
+          var it = createEmptyItem();
+          it.name = clean;
+          currentGroup.items.push(it);
+          addedItems++;
+        }
+      });
+      sl.groups.forEach(function (g) {
+        if (!g.items.length) g.items.push(createEmptyItem());
+      });
+      closeModal('modalPasteWA');
+      saveState();
+      renderGroups();
+      updateOrderTotals();
+      showToast('Berhasil menambahkan ' + addedGroups + ' grup & ' + addedItems + ' item.');
+    });
+
+    function updateCashCalc() {
+      var total = calcSlotTotals(getSlot()).total;
+      var inp = document.getElementById('inpCashPaid');
+      var paid = inp ? parseKOnly(inp.value) : 0;
+      var diff = paid - total;
+      var elTotal = document.getElementById('cashModalTotal');
+      var elLbl = document.getElementById('cashChangeLbl');
+      var elVal = document.getElementById('cashChangeVal');
+      if (elTotal) elTotal.textContent = rp(total);
+      if (elLbl) elLbl.textContent = diff < 0 ? 'Kurang' : 'Kembalian';
+      if (elVal) {
+        elVal.textContent = rp(Math.abs(diff));
+        elVal.style.color = diff < 0 ? 'var(--unpaid-text)' : 'var(--paid-text)';
+      }
+    }
+    on('btnOpenCashCalc', 'click', function () {
+      var inp = document.getElementById('inpCashPaid');
+      if (inp) inp.value = '';
+      updateCashCalc();
+      openModal('modalCashCalc');
+    });
+    on('inpCashPaid', 'input', updateCashCalc);
+    on('modalCashCalc', 'click', function (e) {
+      var btn = e.target.closest('[data-cash]');
+      if (!btn) return;
+      var val = btn.getAttribute('data-cash');
+      var inp = document.getElementById('inpCashPaid');
+      if (!inp) return;
+      if (val === 'exact') inp.value = String(calcSlotTotals(getSlot()).total);
+      else inp.value = val;
+      updateCashCalc();
+    });
+
+    on('btnCopyClosing', 'click', function () {
+      copyText(buildSalinClosingText(), 'Closing berhasil disalin!');
+    });
+    on('btnTutupBuku', 'click', function () {
+      if (!state.closing.length) { showToast('Belum ada data closing hari ini.'); return; }
+      openConfirm('Tutup Buku', 'Arsipkan seluruh closing hari ini dan kosongkan daftar?', 'Tutup Buku', function () {
+        var st = calcClosingStats();
+        state.archives.push({
+          id: uid('ar'),
+          date: todayStr(),
+          count: state.closing.length,
+          ongkir: st.ongkir,
+          fee: st.fee,
+          gross: st.gross,
+          admin: st.admin,
+          net: st.net,
+          rows: state.closing.slice()
+        });
+        state.closing = [];
+        saveState();
+        renderClosingTab();
+        showToast('Tutup buku selesai & diarsipkan.');
+      });
+    });
+    on('closingFilterBar', 'click', function (e) {
+      var chip = e.target.closest('[data-cf]');
+      if (!chip) return;
+      closingFilter = chip.getAttribute('data-cf') || 'semua';
+      renderClosingTab();
+    });
+    on('closingList', 'click', function (e) {
+      var notaBtn = e.target.closest('.cls-nota-btn');
+      if (notaBtn) {
+        var rid = notaBtn.getAttribute('data-rid');
+        var row = state.closing.find(function (x) { return x.id === rid; });
+        if (!row) return;
+        var stLbl = row.status === 'belum' ? 'Belum lunas' : 'Lunas';
+        var txt = row.nota ? formatNotaText(row.nota, stLbl) : ('=== GOSENA ===\nNama: ' + (row.customer || 'Pelanggan') + '\nOngkir: ' + rp(row.amount || 0));
+        openNotaModal('Nota — ' + (row.customer || 'Pelanggan'), txt, row.id);
+        return;
+      }
+      var togBtn = e.target.closest('.cls-toggle-btn');
+      if (togBtn) {
+        var trid = togBtn.getAttribute('data-rid');
+        var tr = state.closing.find(function (x) { return x.id === trid; });
+        if (!tr) return;
+        var newStatus = tr.status === 'belum' ? 'lunas' : 'belum';
+        tr.status = newStatus;
+        if (tr.type === 'ongkir' && tr.batchId) {
+          state.closing.forEach(function (x) {
+            if (x.batchId === tr.batchId) x.status = newStatus;
+          });
+        }
+        saveState();
+        renderClosingTab();
+        showToast('Status diubah ke ' + (newStatus === 'lunas' ? 'Lunas' : 'Belum lunas'));
+      }
     });
     on('calcGrid', 'click', function (e) {
       var k = e.target.closest('.calc-key'); if (!k) return;

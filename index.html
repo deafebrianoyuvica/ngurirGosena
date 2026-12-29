@@ -1419,15 +1419,15 @@ button {
       <div class="sum-grid">
         <div>
           <div class="sum-lbl">Total</div>
-          <div class="sum-val" id="sumGross">Rp 0</div>
+          <div class="sum-val" id="sumGross">Rp 106.000</div>
         </div>
         <div>
           <div class="sum-lbl">Admin 8%</div>
-          <div class="sum-val adm" id="sumAdmin">Rp 0</div>
+          <div class="sum-val adm" id="sumAdmin">Rp 8.480</div>
         </div>
         <div>
           <div class="sum-lbl">Bersih -8%</div>
-          <div class="sum-val net" id="sumNet">Rp 0</div>
+          <div class="sum-val net" id="sumNet">Rp 97.520</div>
         </div>
       </div>
     </div>
@@ -1435,7 +1435,7 @@ button {
     <div class="tf-card">
       <div>
         <div class="sum-lbl" style="text-align:left;margin:0;">Total TF (Talangan + Ongkir)</div>
-        <div class="tiny-lbl tabular" id="tfBreakdown" style="margin:2px 0 0;">0 order TF · Tanpa fee dobel</div>
+        <div class="tiny-lbl tabular" id="tfBreakdown" style="margin:2px 0 0;">0 order TF · Talangan Rp 0 + Ongkir Rp 0</div>
       </div>
       <div class="tf-val" id="tfTotalVal">Rp 0</div>
     </div>
@@ -3673,9 +3673,23 @@ Toko Maju:
       if (togBtn) {
         var rt = state.closing.find(function (x) { return x.id === togBtn.getAttribute('data-rid'); });
         if (rt) {
-          rt.status = rt.status === 'belum' ? 'lunas' : 'belum';
+          var newStatus = rt.status === 'belum' ? 'lunas' : 'belum';
+          var changedCount = 0;
+          if (rt.batchId) {
+            state.closing.forEach(function (x) {
+              if (x.batchId === rt.batchId && x.status !== newStatus) {
+                x.status = newStatus;
+                changedCount++;
+              }
+            });
+          } else {
+            rt.status = newStatus;
+            changedCount = 1;
+          }
           save();
           renderClosingTab();
+          var labelTxt = newStatus === 'lunas' ? 'Lunas' : 'Belum lunas';
+          showToast(changedCount > 1 ? (changedCount + ' baris diubah ke ' + labelTxt) : ('Status diubah ke ' + labelTxt));
         }
         return;
       }

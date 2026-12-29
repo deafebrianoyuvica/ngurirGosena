@@ -1358,7 +1358,7 @@ button {
     </div>
 
     <!-- Live Group Payment Summary Banner -->
-    <div id="groupPaySummary" class="group-pay-summary paid hidden"><svg class="svg-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Semua 1 grup/warung sudah dibayar</span></div>
+    <div id="groupPaySummary" class="group-pay-summary hidden"></div>
 
     <!-- Groups Container -->
     <div id="groupsWrap"></div>
@@ -1419,15 +1419,15 @@ button {
       <div class="sum-grid">
         <div>
           <div class="sum-lbl">Total</div>
-          <div class="sum-val" id="sumGross">Rp 106.000</div>
+          <div class="sum-val" id="sumGross">Rp 0</div>
         </div>
         <div>
           <div class="sum-lbl">Admin 8%</div>
-          <div class="sum-val adm" id="sumAdmin">Rp 8.480</div>
+          <div class="sum-val adm" id="sumAdmin">Rp 0</div>
         </div>
         <div>
           <div class="sum-lbl">Bersih -8%</div>
-          <div class="sum-val net" id="sumNet">Rp 97.520</div>
+          <div class="sum-val net" id="sumNet">Rp 0</div>
         </div>
       </div>
     </div>
@@ -1435,7 +1435,7 @@ button {
     <div class="tf-card">
       <div>
         <div class="sum-lbl" style="text-align:left;margin:0;">Total TF (Talangan + Ongkir)</div>
-        <div class="tiny-lbl tabular" id="tfBreakdown" style="margin:2px 0 0;">0 order TF · Talangan Rp 0 + Ongkir Rp 0</div>
+        <div class="tiny-lbl tabular" id="tfBreakdown" style="margin:2px 0 0;">0 order TF · Tanpa fee dobel</div>
       </div>
       <div class="tf-val" id="tfTotalVal">Rp 0</div>
     </div>
@@ -1622,28 +1622,13 @@ Toko Maju:
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
     <div class="modal-head">
-      <span id="notaModalTitle">Nota — Ninik</span>
+      <span id="notaModalTitle">Nota Transaksi</span>
       <button type="button" class="icon-btn plain" data-close="modalClosingNota" aria-label="Tutup">
         <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
     <div class="modal-body">
-      <pre id="notaTextPre" class="nota-pre">=== GOSENA ===
-Tgl   : 2026-12-28 09:46
-Nama  : Ninik
-Bayar : Cash
-Status: Lunas
-------------------------
-* Sedoyoeco - Rp 22.000
-  - Nasi Tempe Kemangi 2
-  (Fee warung Rp 2.000 sdh termasuk)
-------------------------
-Talangan   : Rp 22.000
-Ongkir     : Rp 7.000
-Fee (incl.): Rp 2.000
-TOTAL BAYAR: Rp 29.000
-========================
-Terima kasih!</pre>
+      <pre id="notaTextPre" class="nota-pre"></pre>
       <div id="notaCanvasWrap" class="nota-canvas-wrap hidden">
         <canvas id="notaCanvas" width="540" height="400"></canvas>
       </div>
@@ -1653,7 +1638,7 @@ Terima kasih!</pre>
       <button type="button" class="btn btn-soft" style="flex:1;" id="btnMakeNotaPng">Buat PNG</button>
       <button type="button" class="btn btn-ok hidden" style="flex:1;" id="btnSaveNotaPng">Simpan PNG</button>
       <button type="button" class="btn btn-soft hidden" style="flex:1;" id="btnShareNotaPng">Bagikan</button>
-      <button type="button" class="btn btn-soft" style="flex:1;" id="btnLoadOrderFromNota">Muat Order</button>
+      <button type="button" class="btn btn-soft hidden" style="flex:1;" id="btnLoadOrderFromNota">Muat Order</button>
     </div>
   </div>
 </div>
@@ -1732,7 +1717,7 @@ Terima kasih!</pre>
 
 <!-- TOAST -->
 <div id="toast" class="toast hidden">
-  <span id="toastMsg">Terkirim ke Closing (2 baris).</span>
+  <span id="toastMsg">manifest.json diunduh.</span>
   <button type="button" id="toastUndoBtn" class="toast-undo hidden">Undo</button>
 </div>
 
@@ -2726,14 +2711,10 @@ Terima kasih!</pre>
         var mark = it.oos ? ' [HABIS]' : (it.done ? ' [OK]' : '');
         lines.push('  - ' + it.name + mark);
       });
-      if ((Number(g.fee) || 0) > 0) {
-        lines.push('  (Fee warung ' + rp(g.fee) + ' sdh termasuk)');
-      }
     });
     lines.push('------------------------');
     lines.push('Talangan   : ' + rp(nota.talangan || 0));
     lines.push('Ongkir     : ' + rp(nota.ongkir || 0));
-    if ((Number(nota.feeTotal) || 0) > 0) lines.push('Fee (incl.): ' + rp(nota.feeTotal));
     lines.push('TOTAL BAYAR: ' + rp(nota.total || ((nota.talangan || 0) + (nota.ongkir || 0))));
     lines.push('========================');
     lines.push('Terima kasih!');
@@ -2743,7 +2724,6 @@ Terima kasih!</pre>
   function formatLegacyNotaText(row) {
     var tal = Number(row.talangan) || 0;
     var ong = Number(row.amount) || 0;
-    var feeInc = Number(row.feeIncluded) || 0;
     var lines = [];
     lines.push('=== GOSENA (NOTA RINGKAS) ===');
     lines.push('Tgl   : ' + (row.date || todayStr()) + ' ' + (row.time || ''));
@@ -2753,7 +2733,6 @@ Terima kasih!</pre>
     lines.push('-----------------------------');
     lines.push('Talangan   : ' + rp(tal));
     lines.push('Ongkir     : ' + rp(ong));
-    if (feeInc > 0) lines.push('Fee (incl.): ' + rp(feeInc));
     lines.push('TOTAL BAYAR: ' + rp(tal + ong));
     lines.push('-----------------------------');
     lines.push('(Rincian item tidak tersimpan');

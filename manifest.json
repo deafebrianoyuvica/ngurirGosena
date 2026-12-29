@@ -1,26 +1,8 @@
 {
   "name": "Gosena",
   "short_name": "Gosena",
-  "description": "Aplikasi offline-first catatan belanja kurir, ongkir, fee per warung, TF, dan rekap closing.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0B0B10",
-  "theme_color": "#0B0B10",
-  "lang": "id",
-  "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230B0B10'/%3E%3Crect x='14' y='14' width='164' height='164' rx='30' fill='%2314141C' stroke='%235B53E8' stroke-width='6'/%3E%3Ctext x='96' y='124' text-anchor='middle' font-family='system-ui,sans-serif' font-size='96' font-weight='800' fill='%23F4F4F8'%3EG%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230B0B10'/%3E%3Crect x='36' y='36' width='440' height='440' rx='80' fill='%2314141C' stroke='%235B53E8' stroke-width='16'/%3E%3Ctext x='256' y='330' text-anchor='middle' font-family='system-ui,sans-serif' font-size='256' font-weight='800' fill='%23F4F4F8'%3EG%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#0d0b14",
+  "theme_color": "#5b53e8"
 }
